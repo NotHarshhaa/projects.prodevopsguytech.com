@@ -1,6 +1,5 @@
 // @ts-check
 const { fontFamily } = require('tailwindcss/defaultTheme');
-const colors = require('tailwindcss/colors');
 
 /** @type {import("tailwindcss/types").Config } */
 module.exports = {
@@ -22,49 +21,83 @@ module.exports = {
         14: '3.5rem',
       },
       fontFamily: {
-        sans: ['var(--font-space-grotesk)', ...fontFamily.sans],
+        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        serif: ['var(--font-libre-baskerville)', 'ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        '3xl': '40px',
+        pill: '100px',
+        tag: '9999px',
       },
       colors: {
-        primary: colors.sky,
-        gray: colors.gray,
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        // Monad Palette
+        parchment: '#f6f3f1',
+        'lake-blue': '#2b59d1',
+        'periwinkle-mist': '#cfdaf5',
+        'sky-blue': '#a0b5eb',
+        mint: '#a7fccd',
+        coral: '#ff9473',
+        gold: '#ecda98',
+        crimson: '#f37a0a',
+        'off-black': '#242424',
+        ink: '#000000',
+        graphite: '#4e4d4d',
+        smoke: '#797776',
+        ash: '#cecac8',
+        // System colors
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
         card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
+          DEFAULT: 'var(--card)',
+          foreground: 'var(--card-foreground)',
         },
         popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
+          DEFAULT: 'var(--popover)',
+          foreground: 'var(--popover-foreground)',
         },
-        // primary: {
-        //   DEFAULT: 'hsl(var(--primary))',
-        //   foreground: 'hsl(var(--primary-foreground))',
-        // },
+        primary: {
+          DEFAULT: 'var(--primary)',
+          foreground: 'var(--primary-foreground)',
+          600: '#2b59d1',
+        },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: 'var(--secondary)',
+          foreground: 'var(--secondary-foreground)',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-foreground)',
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+          DEFAULT: 'var(--destructive)',
+          foreground: 'var(--destructive-foreground)',
         },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        border: 'var(--border)',
+        input: 'var(--input)',
+        ring: 'var(--ring)',
+      },
+      spacing: {
+        '8': '8px',
+        '16': '16px',
+        '24': '24px',
+        '32': '32px',
+        '40': '40px',
+        '64': '64px',
+        '72': '72px',
+        '80': '80px',
+      },
+      maxWidth: {
+        'page': '1432px',
+      },
+      boxShadow: {
+        'md': 'rgba(0, 0, 0, 0.1) 0px 0px 10px 0px',
       },
       keyframes: {
         'accordion-down': {
@@ -84,13 +117,13 @@ module.exports = {
           to: { height: '0' },
         },
         pulse: {
-  				'0%, 100%': {
-  					boxShadow: '0 0 0 0 var(--pulse-color)'
-  				},
-  				'50%': {
-  					boxShadow: '0 0 0 8px var(--pulse-color)'
-  				}
-  			}
+          '0%, 100%': {
+            boxShadow: '0 0 0 0 var(--pulse-color)',
+          },
+          '50%': {
+            boxShadow: '0 0 0 8px var(--pulse-color)',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -103,36 +136,43 @@ module.exports = {
         70: '70',
         80: '80',
       },
+      letterSpacing: {
+        'tight-mono': '-0.025em',
+        'tighter-mono': '-0.033em',
+      },
       typography: ({ theme }) => ({
         DEFAULT: {
           css: {
             a: {
-              color: theme('colors.primary.500'),
+              color: theme('colors.lake-blue'),
               '&:hover': {
-                color: `${theme('colors.primary.600')}`,
+                color: theme('colors.lake-blue'),
               },
-              code: { color: theme('colors.primary.400') },
+              code: { color: theme('colors.lake-blue') },
             },
             'h1,h2': {
-              fontWeight: '700',
-              letterSpacing: theme('letterSpacing.tight'),
+              fontWeight: '400',
+              letterSpacing: '-0.02em',
+              fontFamily: 'var(--font-libre-baskerville)',
             },
             h3: {
-              fontWeight: '600',
+              fontWeight: '400',
+              fontFamily: 'var(--font-libre-baskerville)',
             },
             code: {
-              color: theme('colors.indigo.500'),
+              fontFamily: 'var(--font-jetbrains-mono)',
+              color: theme('colors.off-black'),
             },
           },
         },
         invert: {
           css: {
             a: {
-              color: theme('colors.primary.500'),
+              color: theme('colors.lake-blue'),
               '&:hover': {
-                color: `${theme('colors.primary.400')}`,
+                color: theme('colors.lake-blue'),
               },
-              code: { color: theme('colors.primary.400') },
+              code: { color: theme('colors.lake-blue') },
             },
             'h1,h2,h3,h4,h5,h6': {
               color: theme('colors.gray.100'),
@@ -148,11 +188,11 @@ module.exports = {
     ({ addBase, theme }) => {
       addBase({
         'a, button': {
-          outlineColor: theme('colors.primary.500'),
+          outlineColor: theme('colors.lake-blue'),
           '&:focus-visible': {
             outline: '2px solid',
             borderRadius: theme('borderRadius.DEFAULT'),
-            outlineColor: theme('colors.primary.500'),
+            outlineColor: theme('colors.lake-blue'),
           },
         },
       });

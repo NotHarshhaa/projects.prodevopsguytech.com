@@ -8,18 +8,18 @@ import {
   DialogTrigger,
 } from "@/components/components/ui/dialog";
 import siteMetadata from "@/data/siteMetadata";
-import { Youtube, Linkedin, Github, Twitter, Mail } from "lucide-react";
+import { Youtube, Linkedin, Github, X, Mail } from "lucide-react";
 
 export function SocialMediaDialog() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="rounded-full">Connect With Me</Button>
+        <Button variant="outline" className="rounded-pill border-ash bg-transparent uppercase tracking-tight">Connect With Me</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="bg-parchment dark:bg-[#242220] border-ash">
         <DialogHeader>
-          <DialogTitle>Social & Community</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="font-serif font-normal text-off-black">Social & Community</DialogTitle>
+          <DialogDescription className="text-graphite">
             Connect with me across platforms, explore open-source projects, and stay updated.
           </DialogDescription>
         </DialogHeader>
@@ -27,7 +27,7 @@ export function SocialMediaDialog() {
           {siteMetadata.github && (
             <Button
               variant="outline"
-              className="flex items-center justify-start gap-2.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex items-center justify-start gap-2.5 rounded-pill border-ash bg-transparent hover:bg-periwinkle-mist/30 uppercase tracking-tight"
               onClick={() => window.open(siteMetadata.github, "_blank", "noopener,noreferrer")}
             >
               <Github className="h-4 w-4" />
@@ -38,10 +38,10 @@ export function SocialMediaDialog() {
           {siteMetadata.linkedin && (
             <Button
               variant="outline"
-              className="flex items-center justify-start gap-2.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex items-center justify-start gap-2.5 rounded-pill border-ash bg-transparent hover:bg-periwinkle-mist/30 uppercase tracking-tight"
               onClick={() => window.open(siteMetadata.linkedin, "_blank", "noopener,noreferrer")}
             >
-              <Linkedin className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Linkedin className="h-4 w-4 text-lake-blue" />
               LinkedIn
             </Button>
           )}
@@ -49,10 +49,10 @@ export function SocialMediaDialog() {
           {siteMetadata.youtube && (
             <Button
               variant="outline"
-              className="flex items-center justify-start gap-2.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex items-center justify-start gap-2.5 rounded-pill border-ash bg-transparent hover:bg-periwinkle-mist/30 uppercase tracking-tight"
               onClick={() => window.open(siteMetadata.youtube, "_blank", "noopener,noreferrer")}
             >
-              <Youtube className="h-4 w-4 text-red-600 dark:text-red-400" />
+              <Youtube className="h-4 w-4" />
               YouTube
             </Button>
           )}
@@ -60,10 +60,10 @@ export function SocialMediaDialog() {
           {siteMetadata.x && (
             <Button
               variant="outline"
-              className="flex items-center justify-start gap-2.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex items-center justify-start gap-2.5 rounded-pill border-ash bg-transparent hover:bg-periwinkle-mist/30 uppercase tracking-tight"
               onClick={() => window.open(siteMetadata.x, "_blank", "noopener,noreferrer")}
             >
-              <Twitter className="h-4 w-4 text-sky-500" />
+              <X className="h-4 w-4" />
               X (Twitter)
             </Button>
           )}
@@ -71,10 +71,10 @@ export function SocialMediaDialog() {
           {siteMetadata.email && (
             <Button
               variant="outline"
-              className="flex items-center justify-start gap-2.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="flex items-center justify-start gap-2.5 rounded-pill border-ash bg-transparent hover:bg-periwinkle-mist/30 uppercase tracking-tight"
               onClick={() => window.location.href = `mailto:${siteMetadata.email}`}
             >
-              <Mail className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <Mail className="h-4 w-4" />
               Email
             </Button>
           )}

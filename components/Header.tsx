@@ -14,7 +14,7 @@ const Header = () => {
   const pathname = usePathname();
 
   return (
-    <div className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6 py-1 max-w-6xl mx-auto w-full">
+    <div className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6 py-1 max-w-page mx-auto w-full">
       <motion.header
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -23,19 +23,19 @@ const Header = () => {
           stiffness: 280,
           damping: 24,
         }}
-        className="flex items-center justify-between w-full py-2.5 px-4 sm:px-6 rounded-2xl border border-neutral-200/60 dark:border-neutral-800/60 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl shadow-sm hover:shadow-md transition-all duration-300"
+        className="flex items-center justify-between w-full py-2.5 px-4 sm:px-6 rounded-pill border border-ash bg-parchment/95 dark:bg-[#242220]/95 dark:border-[#3d3a38] backdrop-blur-sm"
       >
         {/* Brand Logo & Title */}
         <Link href="/" aria-label={siteMetadata.headerTitle} className="group flex items-center gap-2.5">
-          <div className="relative size-8 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
-            <Terminal size={17} className="text-white" />
+          <div className="relative size-8 rounded-pill bg-off-black dark:bg-[#5a7fe8] text-parchment flex items-center justify-center">
+            <Terminal size={16} className="text-parchment dark:text-parchment" />
           </div>
 
           <div className="flex items-baseline gap-1">
-            <span className="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
+            <span className="text-base sm:text-lg font-medium tracking-tight text-off-black dark:text-[#e8e4e2]">
               ProDevOpsGuy
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground hidden xs:inline sm:inline">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-smoke dark:text-[#a09a96] hidden xs:inline sm:inline">
               Tech
             </span>
           </div>
@@ -53,17 +53,17 @@ const Header = () => {
               <Link
                 key={link.title}
                 href={link.href}
-                className={`relative px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`relative px-4 py-2 rounded-tag text-xs uppercase tracking-tight font-medium transition-all duration-200 ${
                   isActive
-                    ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-neutral-100/60 dark:hover:bg-neutral-800/60'
+                    ? 'text-lake-blue dark:text-[#5a7fe8]'
+                    : 'text-smoke dark:text-[#a09a96] hover:text-off-black dark:hover:text-[#e8e4e2]'
                 }`}
               >
                 {link.title}
                 {isActive && (
                   <motion.div
                     layoutId="activeHeaderTab"
-                    className="absolute inset-0 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/50 dark:border-blue-800/50 -z-10 shadow-xs"
+                    className="absolute inset-0 rounded-tag bg-lake-blue/10 dark:bg-[#5a7fe8]/10 -z-10"
                     transition={{
                       type: "spring",
                       stiffness: 380,
@@ -84,22 +84,22 @@ const Header = () => {
               href={siteMetadata.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/70 dark:bg-neutral-800/70 px-3 py-1 text-xs font-medium text-foreground hover:bg-neutral-200/80 dark:hover:bg-neutral-700/80 transition-all hover:scale-105"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-tag border border-ash dark:border-[#3d3a38] bg-parchment dark:bg-[#242220] px-3 py-1.5 text-xs font-medium text-off-black dark:text-[#e8e4e2] hover:bg-periwinkle-mist dark:hover:bg-[#2c3a5e] transition-all"
               title="Star on GitHub"
             >
               <Github size={13} />
-              <span>Star</span>
-              <Star size={11} className="text-amber-500 fill-amber-500" />
+              <span className="uppercase tracking-tight">Star</span>
+              <Star size={11} className="text-gold fill-gold" />
             </Link>
           )}
 
           {/* Search Button */}
-          <div className="rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <div className="rounded-tag hover:bg-ash/30 dark:hover:bg-[#3d3a38]/30 transition-colors">
             <SearchButton />
           </div>
 
           {/* Theme Toggle */}
-          <div className="rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <div className="rounded-tag hover:bg-ash/30 dark:hover:bg-[#3d3a38]/30 transition-colors">
             <ThemeSwitch />
           </div>
 

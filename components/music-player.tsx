@@ -94,7 +94,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className={cn(
-        "relative overflow-hidden rounded-xl border border-neutral-200/50 bg-white/80 shadow-sm backdrop-blur-md dark:border-neutral-800/50 dark:bg-neutral-900/80",
+        "relative overflow-hidden rounded-3xl border border-ash bg-parchment shadow-sm backdrop-blur-sm dark:border-[#3d3a38] dark:bg-[#242220]",
         !isCompact ? "p-6" : "p-2"
       )}
     >
@@ -121,10 +121,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
             <div className="flex flex-1 flex-col">
               {/* Song Info */}
               <div className="mb-6">
-                <h2 className="text-2xl font-semibold text-neutral-900 dark:text-white">
+                <h2 className="text-2xl font-serif font-normal text-off-black">
                   {currentSong.title}
                 </h2>
-                <p className="text-lg text-neutral-500 dark:text-neutral-400">
+                <p className="text-lg text-graphite">
                   {currentSong.artist}
                 </p>
               </div>
@@ -132,7 +132,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
               {/* Progress Bar */}
               <div className="mb-4">
                 <div
-                  className="group relative h-1.5 w-full cursor-pointer rounded-full bg-neutral-200 dark:bg-neutral-800"
+                  className="group relative h-1.5 w-full cursor-pointer rounded-full bg-ash"
                   onClick={handleProgressClick}
                   onMouseMove={handleProgressDrag}
                   onMouseDown={() => setIsDragging(true)}
@@ -140,7 +140,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   onMouseLeave={() => setIsDragging(false)}
                 >
                   <motion.div
-                    className="absolute h-full rounded-full bg-blue-500"
+                    className="absolute h-full rounded-full bg-lake-blue"
                     style={{ width: `${(currentTime / duration) * 100}%` }}
                     variants={progressVariants}
                     initial="initial"
@@ -151,10 +151,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                     className="absolute -top-2 h-5 w-5 -translate-x-1/2 opacity-0 transition-opacity group-hover:opacity-100"
                     style={{ left: `${(currentTime / duration) * 100}%` }}
                   >
-                    <div className="h-full w-full rounded-full border-2 border-white bg-blue-500 shadow-lg" />
+                    <div className="h-full w-full rounded-full border-2 border-parchment bg-lake-blue shadow-lg" />
                   </div>
                 </div>
-                <div className="mt-1 flex justify-between text-sm text-neutral-500 dark:text-neutral-400">
+                <div className="mt-1 flex justify-between text-xs text-smoke">
                   <span>{formatTime(currentTime)}</span>
                   <span>{formatTime(duration)}</span>
                 </div>
@@ -165,8 +165,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 <div className="flex items-center gap-4">
                   <motion.button
                     className={cn(
-                      "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white",
-                      isShuffle && "text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
+                      "text-graphite hover:text-off-black",
+                      isShuffle && "text-lake-blue"
                     )}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -176,7 +176,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
 
                   <motion.button 
-                    className="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                    className="text-graphite hover:text-off-black"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={skipBack}
@@ -185,7 +185,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
                   
                   <motion.button
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg hover:bg-blue-600"
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-lake-blue text-parchment shadow-md hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={togglePlayPause}
@@ -200,7 +200,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
                   
                   <motion.button 
-                    className="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                    className="text-graphite hover:text-off-black"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={skipForward}
@@ -210,8 +210,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
 
                   <motion.button
                     className={cn(
-                      "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white",
-                      isRepeat && "text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
+                      "text-graphite hover:text-off-black",
+                      isRepeat && "text-lake-blue"
                     )}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -223,7 +223,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
 
                 <div className="flex items-center gap-3">
                   <motion.button
-                    className="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                    className="text-graphite hover:text-off-black"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={toggleMute}
@@ -248,14 +248,14 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
               </div>
 
               {/* Playlist */}
-              <div className="flex-1 overflow-hidden rounded-lg border border-neutral-200 bg-white/50 p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
+              <div className="flex-1 overflow-hidden rounded-2xl border border-ash bg-parchment/50 p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">Playlist</h3>
-                  <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                  <h3 className="text-lg font-serif font-normal text-off-black">Playlist</h3>
+                  <span className="text-xs text-smoke">
                     {currentSongIndex + 1} / {playlist.length}
                   </span>
                 </div>
-                <div className="max-h-[280px] space-y-1 overflow-y-auto">
+                <div className="max-h-[280px] space-y-0.5 overflow-y-auto">
                   {playlist.map((song, index) => (
                     <motion.button
                       key={song.id}
@@ -265,8 +265,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                       custom={index}
                       onClick={() => play(index)}
                       className={cn(
-                        "group relative w-full overflow-hidden rounded-lg p-2 transition-all hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50",
-                        currentSongIndex === index && "bg-neutral-200/30 dark:bg-neutral-800/30"
+                        "group relative w-full overflow-hidden rounded-lg p-2 transition-all hover:bg-periwinkle-mist/30",
+                        currentSongIndex === index && "bg-periwinkle-mist/30"
                       )}
                     >
                       <div className="flex items-center gap-3">
@@ -282,8 +282,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                             className="object-cover"
                           />
                           {currentSongIndex === index && isPlaying && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                              <div className="h-3 w-3 animate-pulse rounded-full bg-white" />
+                            <div className="absolute inset-0 flex items-center justify-center bg-off-black/40">
+                              <div className="h-3 w-3 animate-pulse rounded-full bg-parchment" />
                             </div>
                           )}
                         </motion.div>
@@ -292,12 +292,12 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                           <p className={cn(
                             "font-medium truncate",
                             currentSongIndex === index 
-                              ? "text-blue-500" 
-                              : "text-neutral-900 dark:text-white"
+                              ? "text-lake-blue" 
+                              : "text-off-black"
                           )}>
                             {song.title}
                           </p>
-                          <p className="text-sm text-neutral-500 dark:text-neutral-400 truncate">
+                          <p className="text-xs text-smoke truncate">
                             {song.artist}
                           </p>
                         </div>
@@ -329,21 +329,21 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
             <div className="flex flex-1 flex-col min-w-0">
               <div className="flex items-center justify-between gap-1">
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xs font-medium text-neutral-900 dark:text-white truncate">
+                  <h2 className="text-xs font-medium text-off-black truncate">
                     {currentSong.title}
                   </h2>
-                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400 truncate">
+                  <p className="text-[10px] text-smoke truncate">
                     {currentSong.artist}
                   </p>
                 </div>
-                <span className="text-[10px] text-neutral-500 dark:text-neutral-400 ml-1 shrink-0">
+                <span className="text-[10px] text-smoke ml-1 shrink-0">
                   {formatTime(currentTime)}
                 </span>
               </div>
 
               {/* Progress Bar */}
               <div
-                className="group relative h-1 w-full cursor-pointer rounded-full bg-neutral-200 dark:bg-neutral-800 my-1"
+                className="group relative h-1 w-full cursor-pointer rounded-full bg-ash my-1"
                 onClick={handleProgressClick}
                 onMouseMove={handleProgressDrag}
                 onMouseDown={() => setIsDragging(true)}
@@ -351,7 +351,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 onMouseLeave={() => setIsDragging(false)}
               >
                 <motion.div
-                  className="absolute h-full rounded-full bg-blue-500"
+                  className="absolute h-full rounded-full bg-lake-blue"
                   style={{ width: `${(currentTime / duration) * 100}%` }}
                   variants={progressVariants}
                   initial="initial"
@@ -364,7 +364,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
               <div className="flex items-center justify-between mt-1">
                 <div className="flex items-center gap-1">
                   <motion.button 
-                    className="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white p-1"
+                    className="text-graphite hover:text-off-black p-1"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={skipBack}
@@ -373,7 +373,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
                   
                   <motion.button
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 text-white shadow-sm hover:bg-blue-600"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-lake-blue text-parchment shadow-sm hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={togglePlayPause}
@@ -388,7 +388,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
                   
                   <motion.button 
-                    className="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white p-1"
+                    className="text-graphite hover:text-off-black p-1"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={skipForward}
@@ -397,7 +397,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
 
                   <motion.button
-                    className="text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white p-1"
+                    className="text-graphite hover:text-off-black p-1"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={toggleMute}
@@ -413,7 +413,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-6 rounded-full px-2 text-[10px] font-medium text-neutral-600 hover:bg-neutral-200/50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/50 dark:hover:text-white"
+                  className="h-6 rounded-pill px-2 text-[10px] font-medium text-smoke hover:bg-periwinkle-mist/30"
                   onClick={() => setShowPlaylist(!showPlaylist)}
                 >
                   Playlist
@@ -435,7 +435,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 transition={{ duration: 0.3 }}
                 className="mt-2"
               >
-                <Separator className="mb-2" />
+                <Separator className="mb-2 border-ash" />
                 <div className="space-y-0.5 max-h-36 overflow-y-auto">
                   {playlist.map((song, index) => (
                     <motion.button
@@ -446,8 +446,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                       custom={index}
                       onClick={() => play(index)}
                       className={cn(
-                        "group relative w-full overflow-hidden rounded-md p-1.5 transition-all hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50",
-                        currentSongIndex === index && "bg-neutral-200/30 dark:bg-neutral-800/30"
+                        "group relative w-full overflow-hidden rounded-md p-1.5 transition-all hover:bg-periwinkle-mist/30",
+                        currentSongIndex === index && "bg-periwinkle-mist/30"
                       )}
                     >
                       <div className="flex items-center gap-2">
@@ -463,8 +463,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                             className="object-cover"
                           />
                           {currentSongIndex === index && isPlaying && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                              <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+                            <div className="absolute inset-0 flex items-center justify-center bg-off-black/40">
+                              <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-parchment" />
                             </div>
                           )}
                         </motion.div>
@@ -473,12 +473,12 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                           <p className={cn(
                             "text-xs font-medium truncate",
                             currentSongIndex === index 
-                              ? "text-blue-500" 
-                              : "text-neutral-900 dark:text-white"
+                              ? "text-lake-blue" 
+                              : "text-off-black"
                           )}>
                             {song.title}
                           </p>
-                          <p className="text-[10px] text-neutral-500 dark:text-neutral-400 truncate">
+                          <p className="text-[10px] text-smoke truncate">
                             {song.artist}
                           </p>
                         </div>
@@ -493,7 +493,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
       </div>
 
       {/* Background gradient effect */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5 blur-xl dark:from-blue-500/10 dark:via-purple-500/10 dark:to-pink-500/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-coral/5 via-sky-blue/5 to-mint/5 blur-xl dark:from-coral/10 dark:via-sky-blue/10 dark:to-mint/10" />
     </motion.div>
   );
 }

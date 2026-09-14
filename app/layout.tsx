@@ -2,7 +2,7 @@ import 'css/tailwind.css';
 import 'pliny/search/algolia.css';
 import 'remark-github-blockquote-alert/alert.css';
 
-import { Space_Grotesk, Geist } from 'next/font/google';
+import { JetBrains_Mono, Libre_Baskerville } from 'next/font/google';
 // import { Analytics, AnalyticsConfig } from 'pliny/analytics';
 import { CSPostHogProvider } from './providers';
 import { SearchProvider, SearchConfig } from 'pliny/search';
@@ -16,12 +16,17 @@ import { MusicPlayerProvider } from '@/components/MusicPlayerContext';
 import { Analytics } from "@vercel/analytics/react"
 import { cn } from "@/components/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const space_grotesk = Space_Grotesk({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-jetbrains-mono',
+});
+
+const libreBaskerville = Libre_Baskerville({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-libre-baskerville',
 });
 
 export const metadata: Metadata = {
@@ -70,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={cn("scroll-smooth", space_grotesk.variable, "font-sans", geist.variable)}
+      className={cn("scroll-smooth", jetbrainsMono.variable, libreBaskerville.variable, "font-mono")}
       suppressHydrationWarning
     >
       <link
@@ -94,13 +99,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link
         rel="mask-icon"
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-        color="#5bbad5"
+        color="#2b59d1"
       />
-      <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+      <meta name="msapplication-TileColor" content="#f6f3f1" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3f1" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1918" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
+      <body className="bg-parchment pl-[calc(100vw-100%)] text-off-black antialiased dark:bg-[#1a1918] dark:text-[#e8e4e2]">
         <ThemeProviders>
           <CSPostHogProvider>
           <MusicPlayerProvider>

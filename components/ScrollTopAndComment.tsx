@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp } from 'lucide-react';
 
 const ScrollTopAndComment = () => {
   const [show, setShow] = useState(false)
@@ -49,7 +49,7 @@ const ScrollTopAndComment = () => {
             type="button"
             aria-label="Scroll to top"
             onClick={handleScrollTop}
-            className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200/80 bg-white/90 shadow-md backdrop-blur-md transition-all hover:scale-110 hover:shadow-lg hover:shadow-blue-500/20 active:scale-95 dark:border-neutral-800/80 dark:bg-neutral-900/90 dark:shadow-neutral-950/40"
+            className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-ash bg-parchment shadow-sm backdrop-blur-sm transition-all hover:scale-110 hover:shadow-md hover:shadow-lake-blue/10 active:scale-95"
           >
             {/* SVG Progress Ring */}
             <svg className="absolute inset-0 h-full w-full -rotate-90 p-0.5" viewBox="0 0 36 36">
@@ -58,7 +58,7 @@ const ScrollTopAndComment = () => {
                 cy="18"
                 r="15.5"
                 fill="none"
-                className="stroke-neutral-200/60 dark:stroke-neutral-800/80"
+                className="stroke-ash/50"
                 strokeWidth="2.5"
               />
               <circle
@@ -66,7 +66,7 @@ const ScrollTopAndComment = () => {
                 cy="18"
                 r="15.5"
                 fill="none"
-                className="stroke-blue-500 transition-all duration-150 dark:stroke-blue-400"
+                className="stroke-lake-blue transition-all duration-150"
                 strokeWidth="2.5"
                 strokeDasharray="97.4"
                 strokeDashoffset={97.4 - (scrollPercentage / 100) * 97.4}
@@ -76,7 +76,7 @@ const ScrollTopAndComment = () => {
 
             {/* Inner Icon & Hover Indicator */}
             <ArrowUp
-              className="h-4 w-4 text-neutral-600 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-blue-600 dark:text-neutral-300 dark:group-hover:text-blue-400"
+              className="h-4 w-4 text-graphite transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-lake-blue"
               strokeWidth={2.5}
             />
           </button>

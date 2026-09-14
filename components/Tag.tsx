@@ -9,10 +9,9 @@ export default function Tag({ text, className }: TagProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-lg bg-primary-100/10 px-2 sm:px-3 py-0.5 sm:py-1 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-700/10',
-        'dark:bg-primary-400/10 dark:text-primary-400 dark:ring-primary-400/20',
+        'inline-flex items-center rounded-tag bg-parchment px-3 py-1 text-xs font-medium uppercase tracking-tight text-graphite border border-ash',
+        'dark:bg-[#242220] dark:border-[#3d3a38] dark:text-[#a09a96]',
         'transition-colors duration-200',
-        'hover:bg-primary-100/20 dark:hover:bg-primary-400/20',
         className
       )}
     >

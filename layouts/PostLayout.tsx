@@ -50,22 +50,22 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
 
       <article className="mx-auto w-full max-w-5xl xl:max-w-7xl 2xl:max-w-[1440px] py-4 sm:py-6">
         {/* Navigation Breadcrumb Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-neutral-200/60 dark:border-neutral-800/60 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-t border-ash pt-8 text-xs text-smoke">
           <nav className="flex items-center gap-1.5 font-medium">
-            <Link href="/" className="hover:text-foreground transition-colors">
+            <Link href="/" className="hover:text-off-black transition-colors">
               Home
             </Link>
             <ChevronRight size={13} className="opacity-50" />
-            <Link href="/blog" className="hover:text-foreground transition-colors">
+            <Link href="/blog" className="hover:text-off-black transition-colors">
               DevOps Guides
             </Link>
             <ChevronRight size={13} className="opacity-50" />
-            <span className="text-foreground font-semibold line-clamp-1 max-w-[200px] sm:max-w-xs">
+            <span className="text-off-black font-medium line-clamp-1 max-w-[200px] sm:max-w-xs">
               {title}
             </span>
           </nav>
 
-          <Button asChild variant="ghost" size="sm" className="h-8 px-2.5 rounded-xl text-xs hover:bg-neutral-100 dark:hover:bg-neutral-800 text-muted-foreground hover:text-foreground">
+          <Button asChild variant="ghost" size="sm" className="h-8 px-2.5 rounded-pill text-xs uppercase tracking-tight hover:bg-periwinkle-mist/30">
             <Link href="/blog" className="flex items-center gap-1.5">
               <ArrowLeft size={13} />
               <span>All Guides</span>
@@ -74,10 +74,10 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
         </div>
 
         {/* Article Hero Header */}
-        <header className="relative pt-8 pb-8 sm:pb-10 border-b border-neutral-200/70 dark:border-neutral-800/70">
+        <header className="relative pt-8 pb-8 sm:pb-10 border-b border-ash">
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute top-0 right-1/4 w-96 h-96 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-transparent rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-gradient-to-tr from-purple-500/10 via-blue-500/10 to-transparent rounded-full blur-3xl" />
+            <div className="absolute top-0 right-1/4 w-96 h-96 bg-coral/8 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-blue/10 rounded-full blur-3xl" />
           </div>
 
           <div className="space-y-4 max-w-4xl xl:max-w-5xl">
@@ -88,7 +88,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                   <Badge
                     key={tag}
                     variant="outline"
-                    className="rounded-lg text-xs font-semibold px-2.5 py-0.5 bg-blue-500/5 text-blue-600 dark:text-blue-400 border-blue-500/20"
+                    className="rounded-pill text-xs font-medium px-2.5 py-0.5 bg-periwinkle-mist/30 text-lake-blue border-ash"
                   >
                     #{tag}
                   </Badge>
@@ -97,21 +97,21 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             )}
 
             {/* Main Title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal tracking-tight text-off-black leading-[1.15]">
               {title}
             </h1>
 
             {/* Summary / Subheading */}
             {summary && (
-              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base text-graphite leading-relaxed">
                 {summary}
               </p>
             )}
 
             {/* Meta Row: Date, Reading Time, Author */}
-            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-smoke">
               <div className="flex items-center gap-1.5">
-                <Calendar size={14} className="text-blue-500" />
+                <Calendar size={14} className="text-lake-blue" />
                 <time dateTime={date}>
                   {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
                 </time>
@@ -119,16 +119,16 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
 
               {readingTime && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-neutral-300 dark:text-neutral-700">•</span>
-                  <Clock size={14} className="text-amber-500" />
+                  <span className="text-ash">•</span>
+                  <Clock size={14} className="text-gold" />
                   <span>{readingTime.text}</span>
                 </div>
               )}
 
               {authorDetails && authorDetails.length > 0 && (
                 <div className="flex items-center gap-2">
-                  <span className="text-neutral-300 dark:text-neutral-700">•</span>
-                  <span className="font-medium text-foreground">By {authorDetails[0].name}</span>
+                  <span className="text-ash">•</span>
+                  <span className="font-medium text-off-black">By {authorDetails[0].name}</span>
                 </div>
               )}
             </div>
@@ -139,14 +139,14 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
         <div className="pt-8 pb-12 grid grid-cols-1 xl:grid-cols-12 xl:gap-12">
           {/* Main Article Prose */}
           <div className="xl:col-span-8 2xl:col-span-9">
-            <div className="prose prose-neutral dark:prose-invert max-w-none xl:prose-lg prose-pre:bg-neutral-900 prose-pre:border prose-pre:border-neutral-800 prose-pre:rounded-2xl prose-img:rounded-2xl prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline">
+            <div className="prose prose-sm dark:prose-invert max-w-none xl:prose-lg prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-periwinkle-mist/30 prose-pre:border prose-pre:border-ash prose-pre:rounded-3xl prose-img:rounded-3xl">
               {children}
             </div>
 
             {/* Post Tags Footer */}
             {tags && tags.length > 0 && (
-              <div className="mt-12 pt-6 border-t border-neutral-200/60 dark:border-neutral-800/60">
-                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-3">
+              <div className="mt-12 pt-6 border-t border-ash">
+                <span className="text-xs font-medium uppercase tracking-wider text-smoke block mb-3">
                   Categorized Under
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -159,17 +159,17 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
 
             {/* Next / Previous Navigation Cards */}
             {(next || prev) && (
-              <div className="mt-8 pt-6 border-t border-neutral-200/60 dark:border-neutral-800/60 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="mt-8 pt-6 border-t border-ash grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {prev && prev.path ? (
                   <Link
                     href={`/${prev.path}`}
-                    className="group flex flex-col justify-between p-4 rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 bg-neutral-50/50 dark:bg-neutral-900/40 hover:bg-neutral-100 dark:hover:bg-neutral-800/70 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
+                    className="group flex flex-col justify-between p-4 rounded-3xl border border-ash bg-parchment hover:bg-periwinkle-mist/30 hover:border-lake-blue/30 transition-all"
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-smoke group-hover:text-lake-blue mb-1">
                       <ChevronLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
                       <span>Previous Guide</span>
                     </div>
-                    <span className="text-sm font-bold text-foreground line-clamp-2">
+                    <span className="text-sm font-medium text-off-black line-clamp-2">
                       {prev.title}
                     </span>
                   </Link>
@@ -178,13 +178,13 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 {next && next.path ? (
                   <Link
                     href={`/${next.path}`}
-                    className="group flex flex-col justify-between p-4 rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 bg-neutral-50/50 dark:bg-neutral-900/40 hover:bg-neutral-100 dark:hover:bg-neutral-800/70 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all text-right sm:text-right"
+                    className="group flex flex-col justify-between p-4 rounded-3xl border border-ash bg-parchment hover:bg-periwinkle-mist/30 hover:border-lake-blue/30 transition-all text-right"
                   >
-                    <div className="flex items-center justify-end gap-1.5 text-xs font-semibold text-muted-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 mb-1">
+                    <div className="flex items-center justify-end gap-1.5 text-xs font-medium uppercase tracking-wider text-smoke group-hover:text-lake-blue mb-1">
                       <span>Next Guide</span>
                       <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                     </div>
-                    <span className="text-sm font-bold text-foreground line-clamp-2">
+                    <span className="text-sm font-medium text-off-black line-clamp-2">
                       {next.title}
                     </span>
                   </Link>
@@ -198,8 +198,8 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             <div className="sticky top-20 space-y-6">
               {/* Author Card */}
               {authorDetails && authorDetails.length > 0 && (
-                <div className="rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 bg-neutral-50/70 dark:bg-neutral-900/50 backdrop-blur-md p-4 space-y-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="rounded-3xl border border-ash bg-parchment p-4 space-y-3">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-smoke">
                     Written By
                   </span>
 
@@ -210,15 +210,15 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         width={42}
                         height={42}
                         alt={authorDetails[0].name}
-                        className="rounded-full ring-2 ring-blue-500/20"
+                        className="rounded-full ring-2 ring-lake-blue/20"
                       />
                     )}
                     <div>
-                      <h4 className="text-sm font-bold text-foreground">
+                      <h4 className="text-sm font-medium text-off-black">
                         {authorDetails[0].name}
                       </h4>
                       {authorDetails[0].occupation && (
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-[11px] text-smoke">
                           {authorDetails[0].occupation}
                         </p>
                       )}
@@ -230,13 +230,13 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                       href={authorDetails[0].github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between w-full py-1.5 px-2.5 rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-xs font-medium text-foreground transition-all"
+                      className="flex items-center justify-between w-full py-1.5 px-2.5 rounded-pill border border-ash bg-parchment hover:bg-periwinkle-mist/30 text-xs font-medium text-off-black transition-all"
                     >
                       <div className="flex items-center gap-2">
                         <Github size={13} />
                         <span>GitHub Profile</span>
                       </div>
-                      <ChevronRight size={12} className="text-muted-foreground" />
+                      <ChevronRight size={12} className="text-smoke" />
                     </Link>
                   )}
                 </div>
@@ -244,9 +244,9 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
 
               {/* Table of Contents (if available) */}
               {toc && Array.isArray(toc) && toc.length > 0 && (
-                <div className="rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 bg-white/70 dark:bg-neutral-900/50 backdrop-blur-md p-4 space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <BookOpen size={12} className="text-blue-500" />
+                <div className="rounded-3xl border border-ash bg-parchment p-4 space-y-2">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-smoke flex items-center gap-1.5">
+                    <BookOpen size={12} className="text-lake-blue" />
                     Table of Contents
                   </span>
                   <nav className="space-y-1 max-h-[300px] overflow-y-auto text-xs pr-1">
@@ -254,7 +254,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                       <a
                         key={heading.url}
                         href={heading.url}
-                        className={`block py-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-muted-foreground line-clamp-1 ${
+                        className={`block py-1 hover:text-lake-blue transition-colors text-graphite line-clamp-1 ${
                           heading.depth === 3 ? 'pl-3 text-[11px]' : 'font-medium'
                         }`}
                       >
@@ -266,7 +266,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               )}
 
               {/* Quick Action Button */}
-              <Button asChild variant="outline" className="w-full rounded-xl text-xs font-semibold">
+              <Button asChild variant="outline" className="w-full rounded-pill border-ash text-xs font-medium uppercase tracking-tight">
                 <Link href="/blog" className="flex items-center justify-center gap-2">
                   <ArrowLeft size={13} />
                   <span>Back to All Guides</span>

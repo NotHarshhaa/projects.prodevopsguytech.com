@@ -26,15 +26,15 @@ export default function PostSimple({ content, next, prev, children }: LayoutProp
       <ScrollTopAndComment />
       <article className="mx-auto w-full max-w-4xl xl:max-w-6xl 2xl:max-w-7xl py-4 sm:py-6">
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center justify-between pb-6 border-b border-neutral-200/60 dark:border-neutral-800/60 text-xs text-muted-foreground">
+        <div className="flex items-center justify-between pb-6 border-t border-ash pt-8 text-xs text-smoke">
           <nav className="flex items-center gap-1.5">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <Link href="/" className="hover:text-off-black">Home</Link>
             <ChevronRight size={13} className="opacity-50" />
-            <Link href="/blog" className="hover:text-foreground">DevOps Guides</Link>
+            <Link href="/blog" className="hover:text-off-black">Guides</Link>
             <ChevronRight size={13} className="opacity-50" />
-            <span className="text-foreground font-medium line-clamp-1 max-w-[200px]">{title}</span>
+            <span className="text-off-black font-medium line-clamp-1 max-w-[200px]">{title}</span>
           </nav>
-          <Button asChild variant="ghost" size="sm" className="h-8 px-2.5 rounded-xl text-xs">
+          <Button asChild variant="ghost" size="sm" className="h-8 px-2.5 rounded-pill text-xs uppercase tracking-tight">
             <Link href="/blog" className="flex items-center gap-1.5">
               <ArrowLeft size={13} />
               <span>All Guides</span>
@@ -43,30 +43,30 @@ export default function PostSimple({ content, next, prev, children }: LayoutProp
         </div>
 
         {/* Article Header */}
-        <header className="py-8 border-b border-neutral-200/70 dark:border-neutral-800/70 space-y-4">
+        <header className="py-8 border-b border-ash space-y-4">
           {tags && tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {tags.map((tag) => (
-                <Badge key={tag} variant="secondary" className="text-xs font-semibold">
+                <Badge key={tag} variant="outline" className="text-xs font-medium uppercase tracking-tight">
                   #{tag}
                 </Badge>
               ))}
             </div>
           )}
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal tracking-tight text-off-black leading-[1.15]">
             {title}
           </h1>
 
-          <div className="flex items-center gap-4 text-xs sm:text-sm text-muted-foreground">
+          <div className="flex items-center gap-4 text-xs text-smoke">
             <div className="flex items-center gap-1.5">
-              <Calendar size={14} className="text-blue-500" />
+              <Calendar size={14} className="text-lake-blue" />
               <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
             </div>
             {readingTime && (
               <div className="flex items-center gap-1.5">
-                <span className="text-neutral-300 dark:text-neutral-700">•</span>
-                <Clock size={14} className="text-amber-500" />
+                <span className="text-ash">•</span>
+                <Clock size={14} className="text-gold" />
                 <span>{readingTime.text}</span>
               </div>
             )}
@@ -75,44 +75,44 @@ export default function PostSimple({ content, next, prev, children }: LayoutProp
 
         {/* Article Body */}
         <div className="py-8">
-          <div className="prose prose-neutral dark:prose-invert max-w-none prose-pre:bg-neutral-900 prose-pre:border prose-pre:border-neutral-800 prose-pre:rounded-2xl">
+          <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-periwinkle-mist/30 prose-pre:border prose-pre:border-ash prose-pre:rounded-3xl prose-img:rounded-3xl">
             {children}
           </div>
         </div>
 
         {/* Comments */}
         {siteMetadata.comments && (
-          <div className="pt-6 pb-6 text-center text-gray-700 dark:text-gray-300 border-t border-neutral-200/60 dark:border-neutral-800/60" id="comment">
+          <div className="pt-6 pb-6 text-center text-smoke border-t border-ash" id="comment">
             <Comments slug={slug} />
           </div>
         )}
 
         {/* Next / Previous Navigation */}
         {(next || prev) && (
-          <footer className="mt-8 pt-6 border-t border-neutral-200/60 dark:border-neutral-800/60 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <footer className="mt-8 pt-6 border-t border-ash grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prev && prev.path ? (
               <Link
                 href={`/${prev.path}`}
-                className="p-4 rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 bg-neutral-50/50 dark:bg-neutral-900/40 hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-all"
+                className="p-4 rounded-3xl border border-ash bg-parchment hover:bg-periwinkle-mist/30 transition-all"
               >
-                <div className="text-xs font-semibold text-muted-foreground flex items-center gap-1 mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-smoke flex items-center gap-1 mb-1">
                   <ChevronLeft size={13} />
                   <span>Previous Guide</span>
                 </div>
-                <span className="text-sm font-bold text-foreground line-clamp-2">{prev.title}</span>
+                <span className="text-sm font-medium text-off-black line-clamp-2">{prev.title}</span>
               </Link>
             ) : <div />}
 
             {next && next.path ? (
               <Link
                 href={`/${next.path}`}
-                className="p-4 rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 bg-neutral-50/50 dark:bg-neutral-900/40 hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-all text-right"
+                className="p-4 rounded-3xl border border-ash bg-parchment hover:bg-periwinkle-mist/30 transition-all text-right"
               >
-                <div className="text-xs font-semibold text-muted-foreground flex items-center justify-end gap-1 mb-1">
+                <div className="text-xs font-medium uppercase tracking-wider text-smoke flex items-center justify-end gap-1 mb-1">
                   <span>Next Guide</span>
                   <ChevronRight size={13} />
                 </div>
-                <span className="text-sm font-bold text-foreground line-clamp-2">{next.title}</span>
+                <span className="text-sm font-medium text-off-black line-clamp-2">{next.title}</span>
               </Link>
             ) : <div />}
           </footer>

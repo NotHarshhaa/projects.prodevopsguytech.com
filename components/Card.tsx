@@ -46,7 +46,7 @@ const Card = ({ title, description, imgSrc, href }) => {
     <div
       className={`${
         imgSrc && 'h-full'
-        } group relative overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg transition-all duration-300 dark:border-gray-800 dark:bg-gray-900 dark:shadow-gray-800/50`}
+        } group relative overflow-hidden rounded-3xl border border-ash bg-parchment transition-all duration-300 dark:border-[#3d3a38] dark:bg-[#242220]`}
     >
         {imgSrc && (
           <div className="aspect-video overflow-hidden">
@@ -77,12 +77,12 @@ const Card = ({ title, description, imgSrc, href }) => {
         )}
       <div className="p-6">
           <div className="flex flex-col space-y-3">
-            <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+            <h2 className="text-2xl font-serif font-normal tracking-tight text-off-black dark:text-[#e8e4e2]">
           {href ? (
                 <Link 
                   href={href} 
                   aria-label={`Link to ${title}`}
-                  className="bg-gradient-to-r from-gray-900 to-gray-600 dark:from-gray-100 dark:to-gray-400 bg-[length:0px_2px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 hover:bg-[length:100%_2px] group-hover:bg-[length:100%_2px]"
+                  className="hover:text-lake-blue transition-colors"
                 >
               {title}
             </Link>
@@ -90,27 +90,20 @@ const Card = ({ title, description, imgSrc, href }) => {
             title
           )}
         </h2>
-            <p className="prose line-clamp-3 text-gray-600 dark:text-gray-400">{description}</p>
+            <p className="prose line-clamp-3 text-sm text-graphite dark:text-[#a09a96]">{description}</p>
         {href && (
           <Link
             href={href}
-                className="inline-flex items-center text-base font-medium text-primary-500 transition-colors hover:text-primary-600 dark:hover:text-primary-400"
+                className="inline-flex items-center text-sm font-medium text-lake-blue transition-colors hover:text-lake-blue/80"
             aria-label={`Link to ${title}`}
           >
                 Learn more
-                <motion.svg
+                <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="ml-1 h-4 w-4"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
-                  initial={{ x: 0 }}
-                  animate={{ x: 3 }}
-                  transition={{
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                    duration: 1,
-                  }}
                 >
                   <path
                     strokeLinecap="round"
@@ -118,7 +111,7 @@ const Card = ({ title, description, imgSrc, href }) => {
                     strokeWidth={2}
                     d="M13 7l5 5m0 0l-5 5m5-5H6"
                   />
-                </motion.svg>
+                </svg>
           </Link>
         )}
       </div>

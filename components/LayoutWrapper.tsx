@@ -1,6 +1,6 @@
 'use client'
 
-import { Inter } from 'next/font/google'
+import { Libre_Baskerville } from 'next/font/google';
 import { motion } from 'framer-motion'
 import SectionContainer from './SectionContainer'
 import Footer from './Footer'
@@ -12,9 +12,10 @@ interface Props {
   children: ReactNode
 }
 
-const inter = Inter({
+const libreBaskerville = Libre_Baskerville({
   subsets: ['latin'],
-})
+  weight: ['400', '700'],
+});
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -45,13 +46,13 @@ const LayoutWrapper = ({ children }: Props) => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="min-h-screen bg-gradient-to-b from-white to-neutral-50/50 dark:from-neutral-950 dark:to-neutral-900/50"
+      className="min-h-screen bg-parchment dark:bg-[#1a1918]"
     >
       <SectionContainer>
-        <div className={`${inter.className} relative flex min-h-screen flex-col justify-between font-sans`}>
+        <div className={`${libreBaskerville.className} relative flex min-h-screen flex-col justify-between`}>
           <motion.div variants={childVariants}>
             <Header />
-            <Separator className="my-8" />
+            <Separator className="my-8 border-ash" />
           </motion.div>
           
           <motion.main 
@@ -65,8 +66,8 @@ const LayoutWrapper = ({ children }: Props) => {
             variants={childVariants}
             className="relative z-10"
           >
-            <div className="absolute inset-x-0 -top-16 h-32 bg-gradient-to-b from-transparent to-white/80 dark:to-neutral-950/80 backdrop-blur-[1px]" />
-            <Separator className="mb-8" />
+            <div className="absolute inset-x-0 -top-16 h-32 bg-gradient-to-b from-transparent to-parchment/80 dark:to-[#1a1918]/80 backdrop-blur-[1px]" />
+            <Separator className="mb-8 border-ash" />
             <Footer />
           </motion.div>
         </div>

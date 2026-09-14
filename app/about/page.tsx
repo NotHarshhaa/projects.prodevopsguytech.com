@@ -37,37 +37,31 @@ const TECH_CATEGORIES = [
   {
     title: "Cloud Infrastructure",
     icon: Cloud,
-    color: "text-blue-500 bg-blue-500/10",
     skills: ["AWS", "Azure", "GCP", "VPC", "EC2", "IAM", "S3"],
   },
   {
     title: "Infrastructure as Code",
     icon: Layers,
-    color: "text-purple-500 bg-purple-500/10",
     skills: ["Terraform", "Terragrunt", "Ansible", "CloudFormation"],
   },
   {
     title: "Containers & Kubernetes",
     icon: Cpu,
-    color: "text-cyan-500 bg-cyan-500/10",
     skills: ["Kubernetes", "EKS", "Docker", "Helm", "Kustomize"],
   },
   {
     title: "CI/CD & GitOps",
     icon: GitBranch,
-    color: "text-emerald-500 bg-emerald-500/10",
     skills: ["GitHub Actions", "Jenkins", "ArgoCD", "GitLab CI"],
   },
   {
     title: "Observability & Metrics",
     icon: Activity,
-    color: "text-amber-500 bg-amber-500/10",
     skills: ["Prometheus", "Grafana", "ELK Stack", "CloudWatch"],
   },
   {
     title: "DevSecOps & Security",
     icon: ShieldCheck,
-    color: "text-rose-500 bg-rose-500/10",
     skills: ["Trivy", "SonarQube", "OWASP", "Secret Mgmt"],
   },
 ];
@@ -98,15 +92,15 @@ export default function Page() {
     <AuthorLayout content={mainContent}>
       <div className="space-y-12 sm:space-y-16">
         {/* MDX Biography */}
-        <section className="prose dark:prose-invert max-w-none">
+        <section className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline">
           <MDXLayoutRenderer code={author.body.code} />
         </section>
 
         {/* Achievements Counter Section */}
         <section className="space-y-6">
           <div className="flex items-center gap-2">
-            <Award className="text-blue-500 size-5" />
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+            <Award className="text-lake-blue size-5" />
+            <h3 className="text-xl font-serif font-normal text-off-black tracking-tight">
               Key Achievements & Impact
             </h3>
           </div>
@@ -121,16 +115,16 @@ export default function Page() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-neutral-200/60 dark:border-neutral-800/60 bg-white/70 dark:bg-neutral-900/70 p-4 sm:p-5 text-center backdrop-blur-md shadow-sm hover:shadow transition-shadow"
+                  className="rounded-3xl border border-ash bg-parchment p-4 sm:p-6 text-center transition-all"
                 >
-                  <div className="inline-flex size-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 items-center justify-center mb-2">
+                  <div className="inline-flex size-10 rounded-2xl bg-lake-blue/10 text-lake-blue items-center justify-center mb-2">
                     <Icon size={18} />
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black text-foreground flex items-center justify-center">
+                  <div className="text-2xl sm:text-3xl font-serif font-normal text-off-black tracking-tight flex items-center justify-center">
                     <NumberTicker value={item.value} />
                     <span>{item.suffix}</span>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1 font-medium">
+                  <div className="text-[11px] uppercase tracking-wider text-smoke mt-1 font-medium">
                     {item.label}
                   </div>
                 </motion.div>
@@ -142,8 +136,8 @@ export default function Page() {
         {/* Technical Expertise Bento Grid */}
         <section className="space-y-6">
           <div className="flex items-center gap-2">
-            <Cpu className="text-purple-500 size-5" />
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+            <Cpu className="text-lake-blue size-5" />
+            <h3 className="text-xl font-serif font-normal text-off-black tracking-tight">
               Technical Ecosystem & Tooling
             </h3>
           </div>
@@ -158,13 +152,13 @@ export default function Page() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: idx * 0.06 }}
-                  className="rounded-2xl border border-neutral-200/60 dark:border-neutral-800/60 bg-white/80 dark:bg-neutral-900/80 p-5 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+                  className="rounded-3xl border border-ash bg-parchment p-5 transition-all"
                 >
                   <div className="flex items-center gap-3 mb-3.5">
-                    <div className={`size-9 rounded-xl flex items-center justify-center ${cat.color}`}>
+                    <div className="size-9 rounded-2xl bg-lake-blue/10 text-lake-blue flex items-center justify-center">
                       <Icon size={18} />
                     </div>
-                    <h4 className="font-bold text-sm sm:text-base text-foreground">
+                    <h4 className="font-serif font-normal text-off-black text-sm sm:text-base">
                       {cat.title}
                     </h4>
                   </div>
@@ -174,7 +168,7 @@ export default function Page() {
                       <Badge
                         key={skill}
                         variant="outline"
-                        className="rounded-full px-2.5 py-0.5 text-xs border-neutral-300/80 dark:border-neutral-700/80 bg-neutral-100/60 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300"
+                        className="rounded-pill px-2.5 py-0.5 text-[11px] border-ash bg-transparent uppercase tracking-tight text-graphite"
                       >
                         {skill}
                       </Badge>
@@ -189,8 +183,8 @@ export default function Page() {
         {/* Career & Journey Timeline */}
         <section className="space-y-6">
           <div className="flex items-center gap-2">
-            <Calendar className="text-emerald-500 size-5" />
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+            <Calendar className="text-lake-blue size-5" />
+            <h3 className="text-xl font-serif font-normal text-off-black tracking-tight">
               Experience & Milestones
             </h3>
           </div>
@@ -203,16 +197,16 @@ export default function Page() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: idx * 0.1 }}
-                className="relative pl-6 border-l-2 border-blue-500/40 dark:border-blue-500/30 py-1"
+                className="relative pl-6 border-l-2 border-lake-blue/30 py-1"
               >
-                <div className="absolute -left-[7px] top-1.5 size-3 rounded-full bg-blue-500 border-2 border-background" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                <div className="absolute -left-[7px] top-1.5 size-3 rounded-full bg-lake-blue border-2 bg-parchment" />
+                <span className="text-[11px] font-medium uppercase tracking-wider text-lake-blue">
                   {m.year}
                 </span>
-                <h4 className="text-base sm:text-lg font-bold text-foreground mt-0.5">
+                <h4 className="text-base sm:text-lg font-serif font-normal text-off-black mt-0.5">
                   {m.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
+                <p className="text-xs text-graphite mt-1 leading-relaxed">
                   {m.description}
                 </p>
               </motion.div>
@@ -221,24 +215,24 @@ export default function Page() {
         </section>
 
         {/* Call to Action Banner */}
-        <section className="rounded-2xl border border-neutral-200/60 dark:border-neutral-800/60 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 p-6 sm:p-8 text-center backdrop-blur-xl">
-          <h3 className="text-lg sm:text-xl font-bold text-foreground mb-2">
+        <section className="rounded-3xl border border-ash bg-periwinkle-mist/10 p-6 sm:p-8 text-center">
+          <h3 className="text-lg sm:text-xl font-serif font-normal text-off-black mb-2">
             Ready to collaborate or discuss a cloud project?
           </h3>
-          <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mb-5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-graphite max-w-md mx-auto mb-5 leading-relaxed">
             Feel free to connect via LinkedIn, check out our GitHub repositories, or send an email directly.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             {siteMetadata.CVUrl && (
-              <Button asChild className="rounded-2xl shadow-sm">
-                <Link href={siteMetadata.CVUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <Button asChild size="lg" className="rounded-pill">
+                <Link href={siteMetadata.CVUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 uppercase tracking-tight">
                   <Download size={14} />
                   <span>Download Resume</span>
                 </Link>
               </Button>
             )}
-            <Button asChild variant="outline" className="rounded-2xl bg-white/80 dark:bg-neutral-950/80">
-              <Link href="/projects" className="flex items-center gap-2">
+            <Button asChild variant="outline" size="lg" className="rounded-pill border-ash">
+              <Link href="/projects" className="flex items-center gap-2 uppercase tracking-tight">
                 <span>View Projects</span>
                 <ArrowRight size={14} />
               </Link>

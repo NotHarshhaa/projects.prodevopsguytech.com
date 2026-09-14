@@ -33,24 +33,20 @@ export default function ProjectTabs() {
   const [viewMode, setViewMode] = useState<'accordion' | 'grid'>('accordion');
   const [sortBy, setSortBy] = useState<'newest' | 'alphabetical'>('newest');
 
-  // Group projects and tab categories
   const tabTypes = useMemo(() => {
     const types = new Set(allProjects.map((p) => p.type).filter(Boolean));
     return ["All", ...Array.from(types)];
   }, []);
 
-  // Filter and sort projects
   const filteredProjects = useMemo(() => {
     let result = [...allProjects];
 
-    // 1. Tab category filter
     if (activeTab !== "All") {
       result = result.filter(
         (p) => p.type?.toLowerCase() === activeTab.toLowerCase()
       );
     }
 
-    // 2. Tech stack filter
     if (selectedTech !== "All") {
       result = result.filter((p) =>
         p.technologies?.some(
@@ -59,7 +55,6 @@ export default function ProjectTabs() {
       );
     }
 
-    // 3. Search query filter
     if (searchQuery.trim() !== "") {
       const q = searchQuery.toLowerCase().trim();
       result = result.filter(
@@ -70,7 +65,6 @@ export default function ProjectTabs() {
       );
     }
 
-    // 4. Sorting
     if (sortBy === 'newest') {
       result.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
     } else if (sortBy === 'alphabetical') {
@@ -105,7 +99,7 @@ export default function ProjectTabs() {
               >
                 <TabsTrigger
                   value={type}
-                  className="relative rounded-full border border-neutral-200/60 dark:border-neutral-800/60 bg-white/80 dark:bg-neutral-900/80 px-6 sm:px-8 py-2 sm:py-2.5 text-sm sm:text-base font-medium text-neutral-600 dark:text-neutral-400 backdrop-blur-md transition-all duration-300 hover:bg-white dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 shadow-sm hover:shadow data-[state=active]:border-blue-500/50 data-[state=active]:bg-blue-500/10 data-[state=active]:text-blue-600 dark:data-[state=active]:border-blue-500/50 dark:data-[state=active]:bg-blue-500/10 dark:data-[state=active]:text-blue-400 data-active:border-blue-500/50 data-active:bg-blue-500/10 data-active:text-blue-600 dark:data-active:border-blue-500/50 dark:data-active:bg-blue-500/10 dark:data-active:text-blue-400 min-w-[80px] sm:min-w-[100px]"
+                  className="relative rounded-pill border border-ash bg-parchment dark:bg-[#242220] px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite dark:text-[#a09a96] backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-parchment data-active:border-lake-blue data-active:bg-lake-blue data-active:text-parchment min-w-[80px] sm:min-w-[100px]"
                 >
                   {type.charAt(0).toUpperCase() + type.slice(1)}
                 </TabsTrigger>
@@ -116,22 +110,22 @@ export default function ProjectTabs() {
       </div>
 
       {/* Search & Toolbar Bar */}
-      <div className="relative rounded-2xl border border-neutral-200/60 dark:border-neutral-800/60 bg-white/70 dark:bg-neutral-900/70 p-3 sm:p-4 backdrop-blur-xl shadow-sm space-y-3">
+      <div className="relative rounded-3xl border border-ash bg-parchment p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Live Search Input */}
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-smoke size-4" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search DevOps projects, IaC, Kubernetes, tools..."
-              className="w-full rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white/90 dark:bg-neutral-950/80 pl-10 pr-9 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all"
+              className="w-full rounded-3xl border border-ash bg-parchment pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-smoke hover:text-off-black transition-colors"
                 title="Clear search"
               >
                 <X size={15} />
@@ -142,12 +136,12 @@ export default function ProjectTabs() {
           {/* Controls: Sort & View Mode */}
           <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
             {/* Sort Selector */}
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5 text-xs text-smoke">
               <SlidersHorizontal size={14} className="opacity-70" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'newest' | 'alphabetical')}
-                className="rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white/90 dark:bg-neutral-950/80 px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/30 cursor-pointer"
+                className="rounded-3xl border border-ash bg-parchment px-2.5 py-1.5 text-xs text-off-black focus:outline-none focus:ring-2 focus:ring-lake-blue/30 cursor-pointer"
               >
                 <option value="newest">Newest First</option>
                 <option value="alphabetical">Name (A-Z)</option>
@@ -155,15 +149,15 @@ export default function ProjectTabs() {
             </div>
 
             {/* View Mode Toggle: Accordion vs Grid */}
-            <div className="inline-flex items-center rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/70 dark:bg-neutral-800/70 p-1 gap-1">
+            <div className="inline-flex items-center rounded-3xl border border-ash bg-periwinkle-mist/30 p-1 gap-1">
               <button
                 type="button"
                 onClick={() => setViewMode('accordion')}
                 title="Accordion View"
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+                className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1.5 text-xs font-medium transition-all ${
                   viewMode === 'accordion'
-                    ? 'bg-white dark:bg-neutral-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-foreground'
+                    ? 'bg-parchment text-lake-blue shadow-sm'
+                    : 'text-smoke hover:text-off-black'
                 }`}
               >
                 <List size={14} />
@@ -173,10 +167,10 @@ export default function ProjectTabs() {
                 type="button"
                 onClick={() => setViewMode('grid')}
                 title="Bento Grid View"
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+                className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1.5 text-xs font-medium transition-all ${
                   viewMode === 'grid'
-                    ? 'bg-white dark:bg-neutral-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-foreground'
+                    ? 'bg-parchment text-lake-blue shadow-sm'
+                    : 'text-smoke hover:text-off-black'
                 }`}
               >
                 <LayoutGrid size={14} />
@@ -188,8 +182,8 @@ export default function ProjectTabs() {
 
         {/* Popular Tech Filter Chips */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-[11px] font-semibold text-muted-foreground mr-1 flex items-center gap-1">
-            <Sparkles size={11} className="text-blue-500" />
+          <span className="text-[11px] font-medium uppercase tracking-wider text-smoke mr-1 flex items-center gap-1">
+            <Sparkles size={11} className="text-lake-blue" />
             Filter by Tech:
           </span>
           {POPULAR_TECHS.map((tech) => {
@@ -198,10 +192,10 @@ export default function ProjectTabs() {
               <button
                 key={tech}
                 onClick={() => setSelectedTech(tech)}
-                className={`rounded-full px-3 py-0.5 text-xs font-medium transition-all cursor-pointer ${
+                className={`rounded-pill px-3 py-0.5 text-xs font-medium uppercase tracking-tight transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-blue-600 text-white shadow-sm shadow-blue-500/30 scale-105"
-                    : "border border-neutral-200/80 dark:border-neutral-800/80 bg-white/60 dark:bg-neutral-950/60 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-foreground"
+                    ? "bg-lake-blue text-parchment shadow-sm shadow-lake-blue/20"
+                    : "border border-ash bg-parchment text-graphite hover:bg-periwinkle-mist/30"
                 }`}
               >
                 {tech}
@@ -211,16 +205,16 @@ export default function ProjectTabs() {
         </div>
 
         {/* Counter and Reset */}
-        <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-neutral-200/50 dark:border-neutral-800/50">
+        <div className="flex items-center justify-between text-xs text-smoke pt-1 border-t border-ash">
           <span>
-            Showing <strong className="text-foreground">{filteredProjects.length}</strong> of{" "}
-            <strong className="text-foreground">{allProjects.length}</strong> projects
+            Showing <strong className="text-off-black">{filteredProjects.length}</strong> of{" "}
+            <strong className="text-off-black">{allProjects.length}</strong> projects
           </span>
 
           {isFiltered && (
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
+              className="inline-flex items-center gap-1 text-lake-blue hover:underline font-medium cursor-pointer uppercase tracking-tight"
             >
               <RotateCcw size={11} />
               Reset filters
@@ -235,21 +229,21 @@ export default function ProjectTabs() {
           /* Empty State */
           <motion.div
             key="empty-state"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 11 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800 p-8 sm:p-12 text-center bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm"
+            exit={{ opacity: 0, y: -11 }}
+            className="rounded-3xl border border-dashed border-ash p-8 sm:p-12 text-center bg-parchment/50"
           >
-            <div className="mx-auto size-12 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center mb-3">
+            <div className="mx-auto size-12 rounded-3xl bg-lake-blue/10 text-lake-blue flex items-center justify-center mb-3">
               <Search size={22} />
             </div>
-            <h3 className="text-lg font-bold text-foreground mb-1">No matching projects found</h3>
-            <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4 leading-relaxed">
+            <h3 className="text-lg font-serif font-normal text-off-black mb-1">No matching projects found</h3>
+            <p className="text-sm text-graphite max-w-md mx-auto mb-4 leading-relaxed">
               We couldn't find any projects matching your current search or technology filters.
             </p>
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-xs font-medium hover:bg-primary/90 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 rounded-3xl bg-lake-blue text-parchment px-4 py-2 text-xs font-medium uppercase tracking-tight hover:bg-lake-blue/90 transition-all"
             >
               <RotateCcw size={13} />
               Clear all filters
@@ -272,7 +266,7 @@ export default function ProjectTabs() {
             ))}
           </motion.div>
         ) : (
-          /* Bento Grid View */
+          /* Grid View */
           <motion.div
             key="grid-view"
             initial={{ opacity: 0 }}
