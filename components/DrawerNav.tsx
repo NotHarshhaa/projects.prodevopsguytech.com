@@ -1,6 +1,7 @@
 'use client';
 
 import Link from './Link';
+import Image from 'next/image';
 import headerNavLinks from '@/data/headerNavLinks';
 import siteMetadata from '@/data/siteMetadata';
 import {
@@ -142,16 +143,22 @@ export default function MobileDropdownNav() {
             >
               {/* Dropdown Top Bar */}
               <div className="flex items-center justify-between pb-3 border-b border-ash">
-                <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-pill bg-off-black text-parchment flex items-center justify-center">
-                    <Terminal size={14} />
+                <div className="flex items-center gap-2.5">
+                  <div className="relative size-8 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 flex items-center justify-center shrink-0 border border-ash/80">
+                    <Image
+                      src="/static/images/logo.png"
+                      alt="ProDevOpsGuy Logo"
+                      width={32}
+                      height={32}
+                      className="h-full w-auto object-contain"
+                    />
                   </div>
                   <div>
-                    <span className="font-medium text-sm tracking-tight text-off-black">
+                    <span className="font-serif font-bold text-sm tracking-tight text-off-black">
                       ProDevOpsGuy
                     </span>
-                    <span className="ml-1 text-[10px] font-medium uppercase tracking-wider text-smoke">
-                      Menu
+                    <span className="ml-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-lake-blue">
+                      Tech
                     </span>
                   </div>
                 </div>

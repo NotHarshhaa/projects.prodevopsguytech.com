@@ -48,7 +48,7 @@ export default function Projects() {
             <Button 
               asChild
               variant="outline" 
-              className="relative rounded-pill border-ash bg-parchment/90 dark:bg-[#242220]/90 hover:bg-periwinkle-mist/30 transition-all duration-300"
+              className="relative rounded-pill border-ash bg-parchment/90 hover:bg-periwinkle-mist/30 transition-all duration-300"
             >
               <Link href={siteMetadata.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 uppercase tracking-tight">
                 <FaGithub className="w-5 h-5" />
@@ -105,7 +105,7 @@ export default function Projects() {
               className="group relative"
             >
               <div className="absolute -inset-0.5 bg-lake-blue/20 rounded-3xl blur opacity-20 group-hover:opacity-30 transition-all duration-500"></div>
-              <div className="relative p-4 sm:p-6 rounded-3xl bg-parchment/90 dark:bg-[#242220]/90 border border-ash hover:border-lake-blue/30 transition-all duration-300">
+              <div className="relative p-4 sm:p-6 rounded-3xl bg-parchment/90 border border-ash hover:border-lake-blue/30 transition-all duration-300">
                 <h3 className="text-lg sm:text-xl font-serif font-normal text-off-black mb-2 sm:mb-3">
                   {category}
                 </h3>

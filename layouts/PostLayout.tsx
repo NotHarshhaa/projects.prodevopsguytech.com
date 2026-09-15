@@ -139,7 +139,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
         <div className="pt-8 pb-12 grid grid-cols-1 xl:grid-cols-12 xl:gap-12">
           {/* Main Article Prose */}
           <div className="xl:col-span-8 2xl:col-span-9">
-            <div className="prose prose-sm dark:prose-invert max-w-none xl:prose-lg prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-periwinkle-mist/30 prose-pre:border prose-pre:border-ash prose-pre:rounded-3xl prose-img:rounded-3xl">
+            <div className="prose prose-sm dark:prose-invert max-w-none xl:prose-lg prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-[#141418] prose-pre:border prose-pre:border-[#2d2d38] prose-pre:rounded-2xl prose-img:rounded-2xl">
               {children}
             </div>
 

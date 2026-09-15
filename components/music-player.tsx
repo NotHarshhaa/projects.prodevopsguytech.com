@@ -94,7 +94,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-ash bg-parchment shadow-sm backdrop-blur-sm dark:border-[#3d3a38] dark:bg-[#242220]",
+        "relative overflow-hidden rounded-3xl border border-ash bg-parchment shadow-sm backdrop-blur-sm",
         !isCompact ? "p-6" : "p-2"
       )}
     >
@@ -185,7 +185,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
                   
                   <motion.button
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-lake-blue text-parchment shadow-md hover:bg-lake-blue/90"
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-lake-blue text-white shadow-md hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={togglePlayPause}
@@ -373,7 +373,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
                   
                   <motion.button
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-lake-blue text-parchment shadow-sm hover:bg-lake-blue/90"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-lake-blue text-white shadow-sm hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={togglePlayPause}

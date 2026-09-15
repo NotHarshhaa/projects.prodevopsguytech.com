@@ -3,12 +3,13 @@
 import siteMetadata from '@/data/siteMetadata';
 import headerNavLinks from '@/data/headerNavLinks';
 import Link from './Link';
+import Image from 'next/image';
 import ThemeSwitch from './ThemeSwitch';
 import SearchButton from './SearchButton';
 import MobileDropdownNav from './DrawerNav';
 import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { Terminal, Github, Star } from 'lucide-react';
+import { Github, Star } from 'lucide-react';
 
 const Header = () => {
   const pathname = usePathname();
@@ -23,19 +24,26 @@ const Header = () => {
           stiffness: 280,
           damping: 24,
         }}
-        className="flex items-center justify-between w-full py-2.5 px-4 sm:px-6 rounded-pill border border-ash bg-parchment/95 dark:bg-[#242220]/95 dark:border-[#3d3a38] backdrop-blur-sm"
+        className="flex items-center justify-between w-full py-2.5 px-4 sm:px-6 rounded-pill border border-ash bg-parchment/95 backdrop-blur-sm shadow-xs"
       >
         {/* Brand Logo & Title */}
-        <Link href="/" aria-label={siteMetadata.headerTitle} className="group flex items-center gap-2.5">
-          <div className="relative size-8 rounded-pill bg-off-black dark:bg-[#5a7fe8] text-parchment flex items-center justify-center">
-            <Terminal size={16} className="text-parchment dark:text-parchment" />
+        <Link href="/" aria-label={siteMetadata.headerTitle} className="group flex items-center gap-3">
+          <div className="relative size-9 sm:size-10 rounded-xl bg-off-black dark:bg-[#201f1e] p-1.5 flex items-center justify-center shrink-0 border border-ash/80 shadow-xs group-hover:scale-105 transition-transform duration-200">
+            <Image
+              src="/static/images/logo.png"
+              alt="ProDevOpsGuy Logo"
+              width={40}
+              height={40}
+              className="h-full w-auto object-contain"
+              priority
+            />
           </div>
 
-          <div className="flex items-baseline gap-1">
-            <span className="text-base sm:text-lg font-medium tracking-tight text-off-black dark:text-[#e8e4e2]">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-base sm:text-xl font-serif font-bold tracking-tight text-off-black group-hover:text-lake-blue transition-colors">
               ProDevOpsGuy
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-smoke dark:text-[#a09a96] hidden xs:inline sm:inline">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-lake-blue hidden xs:inline sm:inline">
               Tech
             </span>
           </div>
@@ -55,15 +63,15 @@ const Header = () => {
                 href={link.href}
                 className={`relative px-4 py-2 rounded-tag text-xs uppercase tracking-tight font-medium transition-all duration-200 ${
                   isActive
-                    ? 'text-lake-blue dark:text-[#5a7fe8]'
-                    : 'text-smoke dark:text-[#a09a96] hover:text-off-black dark:hover:text-[#e8e4e2]'
+                    ? 'text-lake-blue'
+                    : 'text-smoke hover:text-off-black'
                 }`}
               >
                 {link.title}
                 {isActive && (
                   <motion.div
                     layoutId="activeHeaderTab"
-                    className="absolute inset-0 rounded-tag bg-lake-blue/10 dark:bg-[#5a7fe8]/10 -z-10"
+                    className="absolute inset-0 rounded-tag bg-lake-blue/10 -z-10"
                     transition={{
                       type: "spring",
                       stiffness: 380,
@@ -84,7 +92,7 @@ const Header = () => {
               href={siteMetadata.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-tag border border-ash dark:border-[#3d3a38] bg-parchment dark:bg-[#242220] px-3 py-1.5 text-xs font-medium text-off-black dark:text-[#e8e4e2] hover:bg-periwinkle-mist dark:hover:bg-[#2c3a5e] transition-all"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-tag border border-ash bg-parchment px-3 py-1.5 text-xs font-medium text-off-black hover:bg-periwinkle-mist/40 transition-all"
               title="Star on GitHub"
             >
               <Github size={13} />
@@ -94,12 +102,12 @@ const Header = () => {
           )}
 
           {/* Search Button */}
-          <div className="rounded-tag hover:bg-ash/30 dark:hover:bg-[#3d3a38]/30 transition-colors">
+          <div className="rounded-tag hover:bg-ash/20 transition-colors">
             <SearchButton />
           </div>
 
           {/* Theme Toggle */}
-          <div className="rounded-tag hover:bg-ash/30 dark:hover:bg-[#3d3a38]/30 transition-colors">
+          <div className="rounded-tag hover:bg-ash/20 transition-colors">
             <ThemeSwitch />
           </div>
 

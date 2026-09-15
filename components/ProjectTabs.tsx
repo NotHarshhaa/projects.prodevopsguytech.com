@@ -99,7 +99,7 @@ export default function ProjectTabs() {
               >
                 <TabsTrigger
                   value={type}
-                  className="relative rounded-pill border border-ash bg-parchment dark:bg-[#242220] px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite dark:text-[#a09a96] backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-parchment data-active:border-lake-blue data-active:bg-lake-blue data-active:text-parchment min-w-[80px] sm:min-w-[100px]"
+                  className="relative rounded-pill border border-ash bg-parchment px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-white data-active:border-lake-blue data-active:bg-lake-blue data-active:text-white min-w-[80px] sm:min-w-[100px]"
                 >
                   {type.charAt(0).toUpperCase() + type.slice(1)}
                 </TabsTrigger>
@@ -120,7 +120,7 @@ export default function ProjectTabs() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search DevOps projects, IaC, Kubernetes, tools..."
-              className="w-full rounded-3xl border border-ash bg-parchment pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
+              className="w-full rounded-3xl border border-ash bg-background/50 pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
             />
             {searchQuery && (
               <button
@@ -141,7 +141,7 @@ export default function ProjectTabs() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'newest' | 'alphabetical')}
-                className="rounded-3xl border border-ash bg-parchment px-2.5 py-1.5 text-xs text-off-black focus:outline-none focus:ring-2 focus:ring-lake-blue/30 cursor-pointer"
+                className="rounded-3xl border border-ash bg-background/50 px-2.5 py-1.5 text-xs text-off-black focus:outline-none focus:ring-2 focus:ring-lake-blue/30 cursor-pointer"
               >
                 <option value="newest">Newest First</option>
                 <option value="alphabetical">Name (A-Z)</option>
@@ -149,14 +149,14 @@ export default function ProjectTabs() {
             </div>
 
             {/* View Mode Toggle: Accordion vs Grid */}
-            <div className="inline-flex items-center rounded-3xl border border-ash bg-periwinkle-mist/30 p-1 gap-1">
+            <div className="inline-flex items-center rounded-3xl border border-ash bg-periwinkle-mist/20 p-1 gap-1">
               <button
                 type="button"
                 onClick={() => setViewMode('accordion')}
                 title="Accordion View"
                 className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1.5 text-xs font-medium transition-all ${
                   viewMode === 'accordion'
-                    ? 'bg-parchment text-lake-blue shadow-sm'
+                    ? 'bg-background text-lake-blue shadow-xs'
                     : 'text-smoke hover:text-off-black'
                 }`}
               >
@@ -169,7 +169,7 @@ export default function ProjectTabs() {
                 title="Bento Grid View"
                 className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1.5 text-xs font-medium transition-all ${
                   viewMode === 'grid'
-                    ? 'bg-parchment text-lake-blue shadow-sm'
+                    ? 'bg-background text-lake-blue shadow-xs'
                     : 'text-smoke hover:text-off-black'
                 }`}
               >
@@ -194,8 +194,8 @@ export default function ProjectTabs() {
                 onClick={() => setSelectedTech(tech)}
                 className={`rounded-pill px-3 py-0.5 text-xs font-medium uppercase tracking-tight transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-lake-blue text-parchment shadow-sm shadow-lake-blue/20"
-                    : "border border-ash bg-parchment text-graphite hover:bg-periwinkle-mist/30"
+                    ? "bg-lake-blue text-white shadow-sm shadow-lake-blue/20"
+                    : "border border-ash bg-background/50 text-graphite hover:bg-periwinkle-mist/30"
                 }`}
               >
                 {tech}

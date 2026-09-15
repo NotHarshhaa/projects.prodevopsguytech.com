@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3f1" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1918" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-parchment pl-[calc(100vw-100%)] text-off-black antialiased dark:bg-[#1a1918] dark:text-[#e8e4e2]">
+      <body className="bg-background pl-[calc(100vw-100%)] text-off-black antialiased">
         <ThemeProviders>
           <CSPostHogProvider>
           <MusicPlayerProvider>

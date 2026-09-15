@@ -188,7 +188,7 @@ export default function ListLayout({
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Search guides, tutorials, Terraform, Kubernetes, AWS..."
-              className="w-full rounded-3xl border border-ash bg-parchment pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
+              className="w-full rounded-3xl border border-ash bg-background/50 pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
             />
             {searchValue && (
               <button
@@ -202,14 +202,14 @@ export default function ListLayout({
           </div>
 
           {/* View Switcher: List vs Grid */}
-          <div className="inline-flex items-center rounded-3xl border border-ash bg-periwinkle-mist/30 p-1 gap-1 shrink-0 self-end sm:self-auto">
+          <div className="inline-flex items-center rounded-3xl border border-ash bg-periwinkle-mist/20 p-1 gap-1 shrink-0 self-end sm:self-auto">
             <button
               type="button"
               onClick={() => setViewMode('list')}
               title="List View"
               className={`inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-xs font-medium uppercase tracking-tight transition-all ${
                 viewMode === 'list'
-                  ? 'bg-parchment text-lake-blue shadow-sm'
+                  ? 'bg-background text-lake-blue shadow-xs'
                   : 'text-smoke hover:text-off-black'
               }`}
             >
@@ -222,7 +222,7 @@ export default function ListLayout({
               title="Grid View"
               className={`inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-xs font-medium uppercase tracking-tight transition-all ${
                 viewMode === 'grid'
-                  ? 'bg-parchment text-lake-blue shadow-sm'
+                  ? 'bg-background text-lake-blue shadow-xs'
                   : 'text-smoke hover:text-off-black'
               }`}
             >
@@ -246,8 +246,8 @@ export default function ListLayout({
                 onClick={() => setSelectedTopic(topic)}
                 className={`rounded-pill px-3 py-1 text-xs font-medium uppercase tracking-tight transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-lake-blue text-parchment shadow-sm shadow-lake-blue/20'
-                    : 'border border-ash bg-parchment text-graphite hover:bg-periwinkle-mist/30'
+                    ? 'bg-lake-blue text-white shadow-sm shadow-lake-blue/20'
+                    : 'border border-ash bg-background/50 text-graphite hover:bg-periwinkle-mist/30'
                 }`}
               >
                 {topic}

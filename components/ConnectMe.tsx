@@ -16,7 +16,7 @@ export function SocialMediaDialog() {
       <DialogTrigger asChild>
         <Button variant="outline" className="rounded-pill border-ash bg-transparent uppercase tracking-tight">Connect With Me</Button>
       </DialogTrigger>
-      <DialogContent className="bg-parchment dark:bg-[#242220] border-ash">
+      <DialogContent className="bg-parchment border-ash">
         <DialogHeader>
           <DialogTitle className="font-serif font-normal text-off-black">Social & Community</DialogTitle>
           <DialogDescription className="text-graphite">

@@ -8,15 +8,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-lake-blue text-parchment hover:bg-lake-blue/90",
-        primary: "bg-lake-blue text-parchment hover:bg-lake-blue/90",
-        secondary: "bg-off-black text-parchment hover:bg-off-black/90",
+        default: "bg-lake-blue text-white hover:bg-lake-blue/90 shadow-xs",
+        primary: "bg-lake-blue text-white hover:bg-lake-blue/90 shadow-xs",
+        secondary: "bg-ash/30 text-off-black hover:bg-ash/50",
         outline:
-          "border-off-black bg-transparent text-off-black hover:bg-off-black hover:text-parchment",
+          "border border-ash bg-transparent text-off-black hover:bg-ash/20",
         ghost:
-          "bg-transparent text-off-black hover:bg-ash/30",
+          "bg-transparent text-off-black hover:bg-ash/20",
         destructive:
-          "bg-crimson text-parchment hover:bg-crimson/90",
+          "bg-crimson text-white hover:bg-crimson/90",
         link: "text-lake-blue underline-offset-4 hover:underline",
       },
       size: {

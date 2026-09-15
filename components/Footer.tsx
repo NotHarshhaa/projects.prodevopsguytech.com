@@ -1,6 +1,7 @@
 'use client';
 
 import Link from './Link';
+import Image from 'next/image';
 import siteMetadata from '@/data/siteMetadata';
 import SocialIcon from '@/components/social-icons';
 import { motion } from 'framer-motion';
@@ -44,22 +45,28 @@ export default function Footer() {
   const socialIcons = socialIconsConfig.filter((icon) => icon.href !== '');
 
   return (
-    <footer className="mt-16 sm:mt-24 border-t border-ash dark:border-[#3d3a38] bg-parchment dark:bg-[#1a1918]">
+    <footer className="mt-16 sm:mt-24 border-t border-ash bg-background">
       <div className="max-w-page mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         {/* 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
           {/* Column 1: Brand & Bio (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="size-8 rounded-pill bg-off-black dark:bg-[#5a7fe8] text-parchment flex items-center justify-center">
-                <Terminal size={16} />
+            <Link href="/" className="inline-flex items-center gap-3 group">
+              <div className="relative size-9 rounded-xl bg-off-black dark:bg-[#201f1e] p-1.5 flex items-center justify-center shrink-0 border border-ash/80 shadow-xs group-hover:scale-105 transition-transform">
+                <Image
+                  src="/static/images/logo.png"
+                  alt="ProDevOpsGuy Logo"
+                  width={36}
+                  height={36}
+                  className="h-full w-auto object-contain"
+                />
               </div>
-              <span className="text-lg font-medium tracking-tight text-off-black dark:text-[#e8e4e2]">
-                ProDevOpsGuy Tech
+              <span className="text-lg font-serif font-bold tracking-tight text-off-black group-hover:text-lake-blue transition-colors">
+                ProDevOpsGuy <span className="text-xs font-mono font-semibold uppercase tracking-wider text-lake-blue">Tech</span>
               </span>
             </Link>
 
-            <p className="text-xs text-graphite dark:text-[#a09a96] leading-relaxed max-w-sm">
+            <p className="text-xs text-graphite leading-relaxed max-w-sm">
               An open-source developer hub dedicated to real-world cloud infrastructure, production Kubernetes, automated CI/CD pipelines, and DevOps mastery.
             </p>
 
@@ -70,7 +77,7 @@ export default function Footer() {
                   key={social.kind}
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="rounded-tag border border-ash dark:border-[#3d3a38] bg-parchment dark:bg-[#242220] p-2 text-off-black dark:text-[#e8e4e2] hover:bg-periwinkle-mist dark:hover:bg-[#2c3a5e] transition-colors"
+                  className="rounded-tag border border-ash bg-parchment p-2 text-off-black hover:bg-periwinkle-mist/40 transition-colors"
                 >
                   <SocialIcon kind={social.kind} href={social.href} size={4} />
                 </motion.div>
@@ -80,7 +87,7 @@ export default function Footer() {
 
           {/* Column 2: Navigation (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-medium uppercase tracking-wider text-off-black dark:text-[#e8e4e2]">
+            <h4 className="text-xs font-medium uppercase tracking-wider text-off-black">
               Navigation
             </h4>
             <ul className="space-y-2 text-xs">
@@ -88,7 +95,7 @@ export default function Footer() {
                 <li key={item.title}>
                   <Link
                     href={item.href}
-                    className="text-graphite dark:text-[#a09a96] hover:text-off-black dark:hover:text-[#e8e4e2] transition-colors"
+                    className="text-graphite hover:text-off-black transition-colors"
                   >
                     {item.title}
                   </Link>
@@ -99,7 +106,7 @@ export default function Footer() {
 
           {/* Column 3: Top Resources (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-medium uppercase tracking-wider text-off-black dark:text-[#e8e4e2]">
+            <h4 className="text-xs font-medium uppercase tracking-wider text-off-black">
               Top Projects
             </h4>
             <ul className="space-y-2 text-xs">
@@ -109,7 +116,7 @@ export default function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 text-graphite dark:text-[#a09a96] hover:text-off-black dark:hover:text-[#e8e4e2] transition-colors"
+                    className="group inline-flex items-center gap-1 text-graphite hover:text-off-black transition-colors"
                   >
                     <span className="line-clamp-1">{item.title}</span>
                     <ArrowUpRight size={11} className="opacity-60 group-hover:opacity-100 transition-opacity" />
@@ -121,7 +128,7 @@ export default function Footer() {
 
           {/* Column 4: Community & Connect (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-medium uppercase tracking-wider text-off-black dark:text-[#e8e4e2]">
+            <h4 className="text-xs font-medium uppercase tracking-wider text-off-black">
               Community
             </h4>
             <ul className="space-y-2 text-xs">
@@ -131,7 +138,7 @@ export default function Footer() {
                     href={item.href}
                     target={item.isExternal ? '_blank' : undefined}
                     rel={item.isExternal ? 'noopener noreferrer' : undefined}
-                    className="group inline-flex items-center gap-1 text-graphite dark:text-[#a09a96] hover:text-off-black dark:hover:text-[#e8e4e2] transition-colors"
+                    className="group inline-flex items-center gap-1 text-graphite hover:text-off-black transition-colors"
                   >
                     <span>{item.title}</span>
                     {item.isExternal && <ArrowUpRight size={11} className="opacity-60 group-hover:opacity-100 transition-opacity" />}
@@ -143,11 +150,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-ash dark:border-[#3d3a38] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-graphite dark:text-[#a09a96]">
+        <div className="pt-8 border-t border-ash flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-graphite">
           {/* Copyright */}
           <div>
             © {new Date().getFullYear()}{" "}
-            <Link href="/" className="font-medium text-off-black dark:text-[#e8e4e2] hover:text-lake-blue transition-colors">
+            <Link href="/" className="font-medium text-off-black hover:text-lake-blue transition-colors">
               {siteMetadata.author || 'ProDevOpsGuy'}
             </Link>
             . All rights reserved.
@@ -174,7 +181,7 @@ export default function Footer() {
               href="https://github.com/NotHarshhaa"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-off-black dark:text-[#e8e4e2] hover:text-lake-blue transition-colors"
+              className="font-medium text-off-black hover:text-lake-blue transition-colors"
             >
               NotHarshhaa
             </Link>

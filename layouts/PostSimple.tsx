@@ -75,7 +75,7 @@ export default function PostSimple({ content, next, prev, children }: LayoutProp
 
         {/* Article Body */}
         <div className="py-8">
-          <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-periwinkle-mist/30 prose-pre:border prose-pre:border-ash prose-pre:rounded-3xl prose-img:rounded-3xl">
+          <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-[#141418] prose-pre:border prose-pre:border-[#2d2d38] prose-pre:rounded-2xl prose-img:rounded-2xl">
             {children}
           </div>
         </div>

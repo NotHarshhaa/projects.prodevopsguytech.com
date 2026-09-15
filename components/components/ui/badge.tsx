@@ -8,17 +8,17 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-lake-blue text-parchment",
-        primary: "bg-lake-blue text-parchment",
-        secondary: "bg-periwinkle-mist text-off-black",
+        default: "bg-lake-blue text-white",
+        primary: "bg-lake-blue text-white",
+        secondary: "bg-periwinkle-mist/40 text-off-black border border-ash/40",
         outline:
-          "border-ash bg-parchment text-graphite",
+          "border border-ash bg-transparent text-graphite",
         destructive:
-          "bg-crimson/10 text-crimson",
+          "bg-crimson/15 text-crimson border border-crimson/30",
         ghost:
           "bg-transparent text-graphite",
-        success: "bg-mint text-off-black",
-        accent: "bg-periwinkle-mist text-lake-blue",
+        success: "bg-mint/20 text-off-black border border-mint/40 dark:text-mint",
+        accent: "bg-lake-blue/10 text-lake-blue border border-lake-blue/25",
       },
     },
     defaultVariants: {

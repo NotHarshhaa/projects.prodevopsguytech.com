@@ -29,7 +29,7 @@ export default function ThemeSwitch() {
       <Button
         variant="outline"
         size="icon"
-        className="group size-9 border-ash bg-parchment hover:bg-periwinkle-mist/30"
+        className="group size-9 border-ash bg-transparent hover:bg-ash/20"
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
         aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       >

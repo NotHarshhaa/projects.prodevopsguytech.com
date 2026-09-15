@@ -54,6 +54,7 @@ const PILLARS = [
     description: "Production-grade Terraform modules, AWS multi-tier architecture, and automated cloud deployments.",
     accent: "sky-blue",
     badge: "Terraform & AWS",
+    tags: ["Terraform", "AWS Multi-Tier", "CloudFormation", "IaC Pipelines"],
   },
   {
     icon: Cpu,
@@ -61,6 +62,7 @@ const PILLARS = [
     description: "Multi-node EKS cluster setups, Docker containerization, Helm charts, and microservices orchestration.",
     accent: "periwinkle-mist",
     badge: "EKS & Docker",
+    tags: ["EKS Clusters", "Docker", "Helm 3", "Ingress Controller"],
   },
   {
     icon: GitBranch,
@@ -68,6 +70,7 @@ const PILLARS = [
     description: "End-to-end automated pipelines using GitHub Actions, continuous delivery, and zero-downtime releases.",
     accent: "mint",
     badge: "Automation",
+    tags: ["GitHub Actions", "ArgoCD", "Automated Testing", "Zero-Downtime"],
   },
   {
     icon: ShieldCheck,
@@ -75,6 +78,7 @@ const PILLARS = [
     description: "Trivy container scanning, automated security vulnerability assessments, and secure IAM policies.",
     accent: "coral",
     badge: "Security",
+    tags: ["Trivy Scanner", "IAM Hardening", "SonarQube", "Secret Mgmt"],
   },
 ];
 
@@ -114,9 +118,9 @@ export default function Page() {
   return (
     <div className="space-y-16 sm:space-y-24">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden pt-8 sm:pt-12 pb-12 sm:pb-16 bg-parchment">
-        {/* Gradient Atmospheric Washes */}
-        <div className="pointer-events-none absolute inset-0 -z-10">
+      <section className="relative overflow-hidden pt-8 sm:pt-12 pb-12 sm:pb-16 bg-transparent">
+        {/* Gradient Atmospheric Washes (hidden in dark mode to prevent foggy borders) */}
+        <div className="pointer-events-none absolute inset-0 -z-10 dark:hidden">
           <div className="absolute top-0 left-1/4 size-[600px] rounded-full bg-coral/8 blur-3xl" />
           <div className="absolute top-1/3 right-0 size-[500px] rounded-full bg-sky-blue/10 blur-3xl" />
           <div className="absolute bottom-0 left-0 size-[400px] rounded-full bg-mint/8 blur-3xl" />
@@ -201,7 +205,10 @@ export default function Page() {
             transition={{ delay: 0.4 }}
             className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
           >
-            <PulsatingButton className="rounded-pill">
+            <PulsatingButton
+              pulseColor="rgba(43, 89, 209, 0.4)"
+              className="rounded-pill bg-lake-blue text-white hover:bg-lake-blue/90 dark:bg-lake-blue dark:text-white border-0"
+            >
               <Link href="/projects" className="px-6 py-3 flex items-center gap-2 font-medium uppercase tracking-tight">
                 <Rocket size={16} />
                 Explore Projects
@@ -270,27 +277,39 @@ export default function Page() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 whileHover={{ y: -4 }}
-                className="group relative rounded-3xl border border-ash bg-parchment p-6 sm:p-8 transition-all duration-300 overflow-hidden"
+                className="group relative rounded-2xl border border-ash/80 bg-card/60 dark:bg-card/40 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:border-lake-blue/50 hover:shadow-xl hover:shadow-lake-blue/5 overflow-hidden flex flex-col justify-between"
               >
-                {/* Ambient Corner Light */}
-                <div className={`pointer-events-none absolute top-0 right-0 w-40 h-40 bg-gradient-to-br ${accentColors[pillar.accent as keyof typeof accentColors]} rounded-full blur-2xl transform group-hover:scale-125 transition-transform duration-500`} />
+                {/* Subtle Ambient Corner Glow */}
+                <div className={`pointer-events-none absolute -top-10 -right-10 size-36 bg-gradient-to-br ${accentColors[pillar.accent as keyof typeof accentColors]} rounded-full blur-2xl group-hover:scale-150 transition-all duration-500`} />
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="size-12 rounded-2xl bg-lake-blue/10 text-lake-blue flex items-center justify-center">
-                      <Icon size={24} />
+                    <div className="size-11 rounded-xl bg-lake-blue/10 dark:bg-lake-blue/15 text-lake-blue flex items-center justify-center border border-lake-blue/20 group-hover:scale-105 group-hover:bg-lake-blue group-hover:text-white transition-all duration-300 shadow-sm">
+                      <Icon size={22} />
                     </div>
-                    <Badge variant="secondary" className="rounded-pill text-[11px] px-3 py-0.5 uppercase tracking-tight">
+                    <span className="rounded-pill border border-ash bg-parchment/80 dark:bg-[#201f1e] px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-graphite font-medium">
                       {pillar.badge}
-                    </Badge>
+                    </span>
                   </div>
 
                   <h3 className="text-xl font-serif font-normal text-off-black mb-2 group-hover:text-lake-blue transition-colors">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-graphite leading-relaxed">
+                  <p className="text-sm text-graphite leading-relaxed mb-5">
                     {pillar.description}
                   </p>
+                </div>
+
+                {/* Core Pillar Tags */}
+                <div className="relative z-10 pt-4 border-t border-ash/60 flex flex-wrap gap-1.5 mt-auto">
+                  {pillar.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center text-[11px] font-mono px-2.5 py-1 rounded-md bg-parchment/80 dark:bg-ash/25 border border-ash/60 text-smoke group-hover:text-graphite transition-colors"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </motion.div>
             );
@@ -471,10 +490,10 @@ export default function Page() {
 
       {/* 5. COMMUNITY CTA SECTION */}
       <section className="relative max-w-page mx-auto px-4 pb-12">
-        <div className="relative rounded-3xl border border-ash bg-periwinkle-mist/20 p-8 sm:p-12 text-center overflow-hidden">
-          {/* Gradient washes */}
-          <div className="pointer-events-none absolute -top-24 -left-24 size-64 rounded-full bg-lake-blue/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 size-64 rounded-full bg-coral/10 blur-3xl" />
+        <div className="relative rounded-2xl border border-ash bg-periwinkle-mist/20 p-8 sm:p-12 text-center overflow-hidden">
+          {/* Gradient washes (hidden in dark mode) */}
+          <div className="pointer-events-none absolute -top-24 -left-24 size-64 rounded-full bg-lake-blue/10 blur-3xl dark:hidden" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 size-64 rounded-full bg-coral/10 blur-3xl dark:hidden" />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
             <div className="inline-flex size-14 rounded-2xl bg-lake-blue/10 text-lake-blue items-center justify-center mb-2">

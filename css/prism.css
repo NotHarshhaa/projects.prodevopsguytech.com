@@ -7,11 +7,22 @@
 
 /* Code title styles */
 .remark-code-title {
-  @apply rounded-t bg-[#242220] px-5 py-3 font-mono text-sm font-bold text-[#e8e4e2] dark:bg-[#1a1918];
+  @apply rounded-t-2xl bg-[#242220] px-5 py-3 font-mono text-sm font-bold text-[#e8e4e2] dark:bg-[#1a1918];
+}
+
+.remark-code-title + div {
+  margin-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
 }
 
 .remark-code-title + div > pre {
   @apply mt-0 rounded-t-none;
+}
+
+pre {
+  background-color: #141418 !important;
+  color: #d6deeb !important;
 }
 
 /* Code block styles */

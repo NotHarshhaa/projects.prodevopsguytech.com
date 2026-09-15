@@ -46,7 +46,7 @@ const Card = ({ title, description, imgSrc, href }) => {
     <div
       className={`${
         imgSrc && 'h-full'
-        } group relative overflow-hidden rounded-3xl border border-ash bg-parchment transition-all duration-300 dark:border-[#3d3a38] dark:bg-[#242220]`}
+        } group relative overflow-hidden rounded-3xl border border-ash bg-parchment transition-all duration-300`}
     >
         {imgSrc && (
           <div className="aspect-video overflow-hidden">
@@ -77,7 +77,7 @@ const Card = ({ title, description, imgSrc, href }) => {
         )}
       <div className="p-6">
           <div className="flex flex-col space-y-3">
-            <h2 className="text-2xl font-serif font-normal tracking-tight text-off-black dark:text-[#e8e4e2]">
+            <h2 className="text-2xl font-serif font-normal tracking-tight text-off-black">
           {href ? (
                 <Link 
                   href={href} 
@@ -90,7 +90,7 @@ const Card = ({ title, description, imgSrc, href }) => {
             title
           )}
         </h2>
-            <p className="prose line-clamp-3 text-sm text-graphite dark:text-[#a09a96]">{description}</p>
+            <p className="prose line-clamp-3 text-sm text-graphite">{description}</p>
         {href && (
           <Link
             href={href}

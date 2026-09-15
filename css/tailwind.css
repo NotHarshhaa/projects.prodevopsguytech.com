@@ -56,7 +56,21 @@ input:-webkit-autofill:focus {
 
 @layer base {
   :root {
-    /* Monad Warm Palette - Light Mode */
+    /* Monad Warm Palette - Light Mode (RGB Channels for Opacity Support) */
+    --color-parchment-rgb: 246, 243, 241;
+    --color-off-black-rgb: 36, 36, 36;
+    --color-graphite-rgb: 78, 77, 77;
+    --color-smoke-rgb: 121, 119, 118;
+    --color-ash-rgb: 206, 202, 200;
+    --color-lake-blue-rgb: 43, 89, 209;
+    --color-periwinkle-mist-rgb: 207, 218, 245;
+    --color-sky-blue-rgb: 160, 181, 235;
+    --color-mint-rgb: 167, 252, 205;
+    --color-coral-rgb: 255, 148, 115;
+    --color-gold-rgb: 236, 218, 152;
+    --color-crimson-rgb: 243, 122, 10;
+    --color-ink-rgb: 0, 0, 0;
+
     --background: #f6f3f1;
     --foreground: #242424;
     --card: #f6f3f1;
@@ -80,7 +94,21 @@ input:-webkit-autofill:focus {
   }
 
   .dark {
-    /* Monad Warm Palette - Dark Mode */
+    /* Monad Warm Palette - Dark Mode (Warm Charcoal & Off-White Contrast) */
+    --color-parchment-rgb: 36, 34, 32; /* elevated card surface #242220 */
+    --color-off-black-rgb: 232, 228, 226; /* warm off-white #e8e4e2 */
+    --color-graphite-rgb: 160, 154, 150; /* warm secondary text #a09a96 */
+    --color-smoke-rgb: 135, 130, 126; /* helper text #87827e */
+    --color-ash-rgb: 61, 58, 56; /* hairline border #3d3a38 */
+    --color-lake-blue-rgb: 90, 127, 232; /* accessible brightened blue #5a7fe8 */
+    --color-periwinkle-mist-rgb: 37, 46, 66; /* muted dark slate #252e42 */
+    --color-sky-blue-rgb: 160, 181, 235;
+    --color-mint-rgb: 167, 252, 205;
+    --color-coral-rgb: 255, 148, 115;
+    --color-gold-rgb: 236, 218, 152;
+    --color-crimson-rgb: 255, 148, 115;
+    --color-ink-rgb: 26, 25, 24;
+
     --background: #1a1918;
     --foreground: #e8e4e2;
     --card: #242220;
@@ -138,4 +166,10 @@ input:-webkit-autofill:focus {
 
 .animate-gradient-xy {
   animation: gradient-xy 15s ease infinite;
+}
+
+/* Suppress default backticks in prose code blocks and inline code */
+.prose code::before,
+.prose code::after {
+  content: "" !important;
 }

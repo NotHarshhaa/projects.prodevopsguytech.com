@@ -1,6 +1,15 @@
 // @ts-check
 const { fontFamily } = require('tailwindcss/defaultTheme');
 
+function withOpacity(variableName) {
+  return ({ opacityValue }) => {
+    if (opacityValue !== undefined) {
+      return `rgba(var(${variableName}), ${opacityValue})`;
+    }
+    return `rgb(var(${variableName}))`;
+  };
+}
+
 /** @type {import("tailwindcss/types").Config } */
 module.exports = {
   content: [
@@ -33,20 +42,20 @@ module.exports = {
         tag: '9999px',
       },
       colors: {
-        // Monad Palette
-        parchment: '#f6f3f1',
-        'lake-blue': '#2b59d1',
-        'periwinkle-mist': '#cfdaf5',
-        'sky-blue': '#a0b5eb',
-        mint: '#a7fccd',
-        coral: '#ff9473',
-        gold: '#ecda98',
-        crimson: '#f37a0a',
-        'off-black': '#242424',
-        ink: '#000000',
-        graphite: '#4e4d4d',
-        smoke: '#797776',
-        ash: '#cecac8',
+        // Monad Adaptive Palette (Dark Mode Compatible)
+        parchment: withOpacity('--color-parchment-rgb'),
+        'lake-blue': withOpacity('--color-lake-blue-rgb'),
+        'periwinkle-mist': withOpacity('--color-periwinkle-mist-rgb'),
+        'sky-blue': withOpacity('--color-sky-blue-rgb'),
+        mint: withOpacity('--color-mint-rgb'),
+        coral: withOpacity('--color-coral-rgb'),
+        gold: withOpacity('--color-gold-rgb'),
+        crimson: withOpacity('--color-crimson-rgb'),
+        'off-black': withOpacity('--color-off-black-rgb'),
+        ink: withOpacity('--color-ink-rgb'),
+        graphite: withOpacity('--color-graphite-rgb'),
+        smoke: withOpacity('--color-smoke-rgb'),
+        ash: withOpacity('--color-ash-rgb'),
         // System colors
         background: 'var(--background)',
         foreground: 'var(--foreground)',
