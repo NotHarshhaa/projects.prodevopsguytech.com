@@ -71,6 +71,26 @@ input:-webkit-autofill:focus {
     --color-crimson-rgb: 243, 122, 10;
     --color-ink-rgb: 0, 0, 0;
 
+    --background-rgb: 246, 243, 241;
+    --foreground-rgb: 36, 36, 36;
+    --card-rgb: 246, 243, 241;
+    --card-foreground-rgb: 36, 36, 36;
+    --popover-rgb: 246, 243, 241;
+    --popover-foreground-rgb: 36, 36, 36;
+    --primary-rgb: 43, 89, 209;
+    --primary-foreground-rgb: 246, 243, 241;
+    --secondary-rgb: 207, 218, 245;
+    --secondary-foreground-rgb: 36, 36, 36;
+    --muted-rgb: 246, 243, 241;
+    --muted-foreground-rgb: 121, 119, 118;
+    --accent-rgb: 43, 89, 209;
+    --accent-foreground-rgb: 246, 243, 241;
+    --destructive-rgb: 243, 122, 10;
+    --destructive-foreground-rgb: 246, 243, 241;
+    --border-rgb: 206, 202, 200;
+    --input-rgb: 206, 202, 200;
+    --ring-rgb: 43, 89, 209;
+
     --background: #f6f3f1;
     --foreground: #242424;
     --card: #f6f3f1;
@@ -95,19 +115,39 @@ input:-webkit-autofill:focus {
 
   .dark {
     /* Monad Warm Palette - Dark Mode (Warm Charcoal & Off-White Contrast) */
-    --color-parchment-rgb: 36, 34, 32; /* elevated card surface #242220 */
-    --color-off-black-rgb: 232, 228, 226; /* warm off-white #e8e4e2 */
-    --color-graphite-rgb: 160, 154, 150; /* warm secondary text #a09a96 */
-    --color-smoke-rgb: 135, 130, 126; /* helper text #87827e */
-    --color-ash-rgb: 61, 58, 56; /* hairline border #3d3a38 */
-    --color-lake-blue-rgb: 90, 127, 232; /* accessible brightened blue #5a7fe8 */
-    --color-periwinkle-mist-rgb: 37, 46, 66; /* muted dark slate #252e42 */
+    --color-parchment-rgb: 36, 34, 32;
+    --color-off-black-rgb: 232, 228, 226;
+    --color-graphite-rgb: 168, 162, 158;
+    --color-smoke-rgb: 142, 137, 133;
+    --color-ash-rgb: 61, 58, 56;
+    --color-lake-blue-rgb: 90, 127, 232;
+    --color-periwinkle-mist-rgb: 37, 46, 66;
     --color-sky-blue-rgb: 160, 181, 235;
     --color-mint-rgb: 167, 252, 205;
     --color-coral-rgb: 255, 148, 115;
     --color-gold-rgb: 236, 218, 152;
     --color-crimson-rgb: 255, 148, 115;
     --color-ink-rgb: 26, 25, 24;
+
+    --background-rgb: 26, 25, 24;
+    --foreground-rgb: 232, 228, 226;
+    --card-rgb: 36, 34, 32;
+    --card-foreground-rgb: 232, 228, 226;
+    --popover-rgb: 36, 34, 32;
+    --popover-foreground-rgb: 232, 228, 226;
+    --primary-rgb: 90, 127, 232;
+    --primary-foreground-rgb: 246, 243, 241;
+    --secondary-rgb: 44, 58, 94;
+    --secondary-foreground-rgb: 232, 228, 226;
+    --muted-rgb: 36, 34, 32;
+    --muted-foreground-rgb: 168, 162, 158;
+    --accent-rgb: 90, 127, 232;
+    --accent-foreground-rgb: 246, 243, 241;
+    --destructive-rgb: 255, 148, 115;
+    --destructive-foreground-rgb: 26, 25, 24;
+    --border-rgb: 61, 58, 56;
+    --input-rgb: 61, 58, 56;
+    --ring-rgb: 90, 127, 232;
 
     --background: #1a1918;
     --foreground: #e8e4e2;
@@ -120,7 +160,7 @@ input:-webkit-autofill:focus {
     --secondary: #2c3a5e;
     --secondary-foreground: #e8e4e2;
     --muted: #242220;
-    --muted-foreground: #a09a96;
+    --muted-foreground: #a8a29e;
     --accent: #5a7fe8;
     --accent-foreground: #f6f3f1;
     --destructive: #ff9473;
@@ -134,16 +174,35 @@ input:-webkit-autofill:focus {
     @apply border-border;
   }
 
+  html {
+    @apply font-mono;
+    scroll-padding-top: 6rem;
+  }
+
   body {
     @apply bg-background text-foreground font-mono;
   }
 
-  html {
-    @apply font-mono;
-  }
-
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif font-normal;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background-color: rgba(var(--color-lake-blue-rgb), 0.18);
+    color: rgb(var(--color-off-black-rgb));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -172,4 +231,10 @@ input:-webkit-autofill:focus {
 .prose code::before,
 .prose code::after {
   content: "" !important;
+}
+
+/* Keep diagrams with transparent/white backgrounds crisp in dark mode */
+.dark .prose img {
+  background-color: rgba(246, 243, 241, 0.94);
+  padding: 0.5rem;
 }

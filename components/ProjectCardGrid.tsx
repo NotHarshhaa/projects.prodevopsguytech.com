@@ -38,22 +38,21 @@ export default function ProjectCardGrid({ project }: { project: Project }) {
   };
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-3xl border border-ash bg-parchment p-5 sm:p-6 transition-all duration-200 overflow-hidden h-full">
-      {/* Top Accent Bar */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-lake-blue opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
-
+    <div className="group relative flex flex-col justify-between rounded-3xl border border-ash bg-parchment p-5 sm:p-6 transition-colors duration-200 hover:border-lake-blue/50 h-full">
       <div className="relative z-10 flex flex-col flex-1">
-        {/* Top Header: Title & Type Badge */}
-        <div className="flex items-start justify-between gap-3 mb-2.5">
-          <h3 className="text-base sm:text-lg font-serif font-normal text-off-black group-hover:text-lake-blue transition-colors line-clamp-1">
-            {project.name}
-          </h3>
-          {project.type && (
-            <span className="shrink-0 rounded-pill px-2.5 py-0.5 text-[10px] uppercase tracking-wider bg-lake-blue/10 text-lake-blue font-medium">
+        {/* Top Metadata Row */}
+        {project.type && (
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="rounded-pill px-2.5 py-0.5 text-[10px] uppercase tracking-wider bg-lake-blue/10 text-lake-blue font-medium">
               {project.type}
             </span>
-          )}
-        </div>
+          </div>
+        )}
+
+        {/* Title */}
+        <h3 className="text-base sm:text-lg font-serif font-normal text-off-black group-hover:text-lake-blue transition-colors line-clamp-2 mb-2">
+          {project.name}
+        </h3>
 
         {/* Description */}
         <p className="text-xs text-graphite leading-relaxed line-clamp-3 mb-3.5 flex-1">

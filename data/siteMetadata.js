@@ -1,7 +1,7 @@
 /** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
   title: 'DevOps & Cloud Projects Showcase',
-  author: 'ProDevOpsguy',
+  author: 'ProDevOpsGuy',
   headerTitle: 'Realtime DevOps Projects Showcase',
   description: 'A curated collection of real-time DevOps and Cloud projects, ranging from beginner to advanced levels. Built using Next.js and styled with Tailwind CSS, this showcase leverages modern web technologies to provide a fast, responsive, and interactive experience.',
   language: 'en-us',

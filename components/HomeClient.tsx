@@ -337,24 +337,23 @@ export default function HomeClient({
           {FEATURED_PROJECTS.map((proj, idx) => (
             <motion.div
               key={proj.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              whileHover={{ y: -4 }}
-              className="group relative flex flex-col justify-between rounded-3xl border border-ash bg-parchment p-5 sm:p-6 transition-all duration-300 overflow-hidden"
+              transition={{ duration: 0.3, delay: idx * 0.06 }}
+              whileHover={{ y: -3 }}
+              className="group relative flex flex-col justify-between rounded-3xl border border-ash bg-parchment p-5 sm:p-6 transition-colors duration-200 hover:border-lake-blue/50"
             >
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-lake-blue opacity-70 group-hover:opacity-100 transition-opacity" />
-
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 className="text-lg font-serif font-normal text-off-black group-hover:text-lake-blue transition-colors line-clamp-1">
-                    {proj.name}
-                  </h3>
-                  <span className="shrink-0 rounded-pill px-2.5 py-0.5 text-[10px] uppercase tracking-wider bg-lake-blue/10 text-lake-blue font-medium">
+                  <span className="rounded-pill px-2.5 py-0.5 text-[10px] uppercase tracking-wider bg-lake-blue/10 text-lake-blue font-medium">
                     {proj.type || "Personal"}
                   </span>
                 </div>
+
+                <h3 className="text-lg font-serif font-normal text-off-black group-hover:text-lake-blue transition-colors line-clamp-2 mb-2">
+                  {proj.name}
+                </h3>
 
                 <p className="text-xs text-graphite leading-relaxed line-clamp-3 mb-4">
                   {proj.description}

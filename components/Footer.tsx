@@ -48,9 +48,9 @@ export default function Footer() {
     <footer className="mt-16 sm:mt-24 border-t border-ash bg-background">
       <div className="py-12 sm:py-16 space-y-12">
         {/* 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10">
           {/* Column 1: Brand & Bio (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="sm:col-span-2 md:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="relative size-9 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 flex items-center justify-center shrink-0 border border-ash/80 shadow-sm group-hover:scale-105 transition-transform">
                 <Image
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Navigation (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-medium uppercase tracking-wider text-off-black">
               Navigation
             </h4>
@@ -105,7 +105,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Top Resources (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-medium uppercase tracking-wider text-off-black">
               Top Projects
             </h4>
@@ -127,7 +127,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Community & Connect (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-medium uppercase tracking-wider text-off-black">
               Community
             </h4>

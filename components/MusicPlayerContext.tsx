@@ -118,6 +118,7 @@ export function MusicPlayerProvider({ children }: { children: React.ReactNode })
 
     const sound = new Howl({
       src: [playlist[index].audioUrl],
+      html5: true,
       volume: isMutedRef.current ? 0 : volumeRef.current,
       onend: () => {
         if (isRepeatRef.current) {

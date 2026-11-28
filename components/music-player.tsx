@@ -198,7 +198,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
 
                   <motion.button
                     type="button"
-                    aria-label={isPlaying ? "Pause" : "Play"}
+                    aria-label={isLoading ? "Loading track" : isPlaying ? "Pause" : "Play"}
                     className="flex h-12 w-12 items-center justify-center rounded-full bg-lake-blue text-white shadow-md hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -398,7 +398,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
 
                   <motion.button
                     type="button"
-                    aria-label={isPlaying ? "Pause" : "Play"}
+                    aria-label={isLoading ? "Loading track" : isPlaying ? "Pause" : "Play"}
                     className="flex h-6 w-6 items-center justify-center rounded-full bg-lake-blue text-white shadow-sm hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

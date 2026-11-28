@@ -23,11 +23,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const messageEndRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMessages([
@@ -39,6 +35,14 @@ export default function ChatPage() {
       },
     ]);
   }, []);
+
+  useEffect(() => {
+    if (messages.length <= 1 && !isLoading) return;
+    const container = scrollContainerRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+    }
+  }, [messages, isLoading]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -102,10 +106,6 @@ export default function ChatPage() {
     }
   };
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, isLoading]);
-
   return (
     <div className="max-w-4xl mx-auto space-y-6 py-4 sm:py-6">
       {/* Header */}
@@ -147,17 +147,20 @@ export default function ChatPage() {
       </div>
 
       {/* Chat Messages Container */}
-      <div className="rounded-3xl border border-ash bg-parchment p-4 sm:p-6 min-h-[360px] max-h-[520px] overflow-y-auto space-y-4">
+      <div
+        ref={scrollContainerRef}
+        className="rounded-3xl border border-ash bg-parchment p-4 sm:p-6 min-h-[340px] max-h-[520px] overflow-y-auto overscroll-contain space-y-4"
+      >
         {messages.map((msg) => (
           <motion.div
             key={msg.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
           >
             {msg.sender === "bot" ? (
-              <div className="flex items-start gap-3 max-w-[85%] sm:max-w-lg">
+              <div className="flex items-start gap-3 max-w-[90%] sm:max-w-lg">
                 <div className="size-8 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 border border-ash shrink-0 flex items-center justify-center">
                   <Image
                     src="/avatar-us.png"
@@ -178,7 +181,7 @@ export default function ChatPage() {
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col items-end gap-1 max-w-[85%] sm:max-w-lg">
+              <div className="flex flex-col items-end gap-1 max-w-[90%] sm:max-w-lg">
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-smoke">{msg.timestamp}</span>
                   <span className="font-medium text-off-black">You</span>
@@ -197,7 +200,6 @@ export default function ChatPage() {
             <span>Thinking...</span>
           </div>
         )}
-        <div ref={messageEndRef} />
       </div>
 
       {/* Input Form */}
@@ -207,8 +209,8 @@ export default function ChatPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={isLoading}
-          className="h-12 flex-1 rounded-pill border-ash bg-parchment px-5 text-sm text-off-black placeholder:text-smoke"
-          placeholder="Ask about AWS, Terraform, Kubernetes, CI/CD, or projects..."
+          className="h-12 flex-1 rounded-pill border-ash bg-parchment px-5 text-base sm:text-sm text-off-black placeholder:text-smoke"
+          placeholder="Ask about AWS, Terraform, Kubernetes, CI/CD..."
           aria-label="Chat message"
         />
         <Button

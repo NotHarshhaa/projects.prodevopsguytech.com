@@ -4,7 +4,7 @@ import 'remark-github-blockquote-alert/alert.css';
 
 import { JetBrains_Mono, Libre_Baskerville } from 'next/font/google';
 import { CSPostHogProvider } from './providers';
-import { SearchProvider, SearchConfig } from 'pliny/search';
+import SearchProvider from '@/components/SearchProvider';
 import Header from '@/components/Header';
 import SectionContainer from '@/components/SectionContainer';
 import Footer from '@/components/Footer';
@@ -93,23 +93,32 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const enableVercelAnalytics = Boolean(
+    process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL
+  );
+  const searchDocumentsPath =
+    siteMetadata.search?.provider === 'kbar' &&
+    typeof siteMetadata.search.kbarConfig?.searchDocumentsPath === 'string'
+      ? siteMetadata.search.kbarConfig.searchDocumentsPath
+      : undefined;
+
   return (
     <html
       lang={siteMetadata.language}
       className={cn('scroll-smooth', jetbrainsMono.variable, libreBaskerville.variable, 'font-mono')}
       suppressHydrationWarning
     >
-      <body className="bg-background pl-[calc(100vw-100%)] text-off-black antialiased">
+      <body className="overflow-x-clip bg-background text-off-black antialiased">
         <ThemeProviders>
           <CSPostHogProvider>
             <MusicPlayerProvider>
               <SectionContainer>
-                <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+                <SearchProvider searchDocumentsPath={searchDocumentsPath}>
                   <Header />
                   <main className="mb-auto">{children}</main>
                 </SearchProvider>
                 <Footer />
-                <Analytics />
+                {enableVercelAnalytics && <Analytics />}
               </SectionContainer>
             </MusicPlayerProvider>
           </CSPostHogProvider>

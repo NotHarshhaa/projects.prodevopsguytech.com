@@ -1,5 +1,4 @@
 // @ts-check
-const { fontFamily } = require('tailwindcss/defaultTheme');
 
 function withOpacity(variableName) {
   return ({ opacityValue }) => {
@@ -15,9 +14,9 @@ module.exports = {
   content: [
     './node_modules/pliny/**/*.js',
     './app/**/*.{js,ts,jsx,tsx}',
-    './pages/**/*.{js,ts,tsx}',
-    './components/**/*.{js,ts,tsx}',
-    './layouts/**/*.{js,ts,tsx}',
+    './pages/**/*.{js,ts,jsx,tsx}',
+    './components/**/*.{js,ts,jsx,tsx}',
+    './layouts/**/*.{js,ts,jsx,tsx}',
     './data/**/*.mdx',
   ],
   darkMode: 'class',
@@ -37,7 +36,7 @@ module.exports = {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
-        '3xl': '40px',
+        '3xl': '28px',
         pill: '100px',
         tag: '9999px',
       },
@@ -56,57 +55,47 @@ module.exports = {
         graphite: withOpacity('--color-graphite-rgb'),
         smoke: withOpacity('--color-smoke-rgb'),
         ash: withOpacity('--color-ash-rgb'),
-        // System colors
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        // Semantic system colors (RGB-backed so opacity modifiers work in Tailwind v3)
+        background: withOpacity('--background-rgb'),
+        foreground: withOpacity('--foreground-rgb'),
         card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+          DEFAULT: withOpacity('--card-rgb'),
+          foreground: withOpacity('--card-foreground-rgb'),
         },
         popover: {
-          DEFAULT: 'var(--popover)',
-          foreground: 'var(--popover-foreground)',
+          DEFAULT: withOpacity('--popover-rgb'),
+          foreground: withOpacity('--popover-foreground-rgb'),
         },
         primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
+          DEFAULT: withOpacity('--primary-rgb'),
+          foreground: withOpacity('--primary-foreground-rgb'),
           600: '#2b59d1',
         },
         secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+          DEFAULT: withOpacity('--secondary-rgb'),
+          foreground: withOpacity('--secondary-foreground-rgb'),
         },
         muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+          DEFAULT: withOpacity('--muted-rgb'),
+          foreground: withOpacity('--muted-foreground-rgb'),
         },
         accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
+          DEFAULT: withOpacity('--accent-rgb'),
+          foreground: withOpacity('--accent-foreground-rgb'),
         },
         destructive: {
-          DEFAULT: 'var(--destructive)',
-          foreground: 'var(--destructive-foreground)',
+          DEFAULT: withOpacity('--destructive-rgb'),
+          foreground: withOpacity('--destructive-foreground-rgb'),
         },
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
-      },
-      spacing: {
-        '8': '8px',
-        '16': '16px',
-        '24': '24px',
-        '32': '32px',
-        '40': '40px',
-        '64': '64px',
-        '72': '72px',
-        '80': '80px',
+        border: withOpacity('--border-rgb'),
+        input: withOpacity('--input-rgb'),
+        ring: withOpacity('--ring-rgb'),
       },
       maxWidth: {
-        'page': '1432px',
+        page: '1432px',
       },
       boxShadow: {
-        'md': 'rgba(0, 0, 0, 0.1) 0px 0px 10px 0px',
+        md: 'rgba(0, 0, 0, 0.1) 0px 0px 10px 0px',
       },
       keyframes: {
         'accordion-down': {
@@ -192,15 +181,15 @@ module.exports = {
     },
   },
   plugins: [
-    require('@tailwindcss/forms'),
+    require('@tailwindcss/forms')({ strategy: 'class' }),
     require('@tailwindcss/typography'),
     ({ addBase, theme }) => {
       addBase({
-        'a, button': {
+        'a, button, input, select, textarea': {
           outlineColor: theme('colors.lake-blue'),
           '&:focus-visible': {
             outline: '2px solid',
-            borderRadius: theme('borderRadius.DEFAULT'),
+            outlineOffset: '2px',
             outlineColor: theme('colors.lake-blue'),
           },
         },

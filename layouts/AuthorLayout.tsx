@@ -58,9 +58,9 @@ export default function AuthorLayout({ children, content }: Props) {
   return (
     <div className="max-w-page mx-auto space-y-10 sm:space-y-14">
       {/* Header Section */}
-      <div className="relative pt-4 sm:pt-6 pb-6 border-t border-ash">
+      <div className="relative overflow-hidden pt-4 sm:pt-6 pb-6 border-t border-ash">
         {/* Ambient washes (hidden in dark mode for clean contrast) */}
-        <div className="pointer-events-none absolute inset-0 -z-10 dark:hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden dark:hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-coral/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-blue/10 rounded-full blur-3xl" />
         </div>

@@ -83,30 +83,32 @@ export default function ProjectTabs() {
 
   return (
     <div className="w-full space-y-6 sm:space-y-8">
-      {/* Category Tabs */}
-      <div className="flex justify-center w-full">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-auto">
-          <TabsList className="relative flex flex-wrap justify-center gap-2 sm:gap-4 bg-transparent border-0 p-0 h-auto w-auto">
-            {tabTypes.map((type, index) => (
-              <motion.div
-                key={type}
-                variants={tabVariants}
-                initial="hidden"
-                animate="visible"
-                whileHover="hover"
-                custom={index}
-              >
-                <TabsTrigger
-                  value={type}
-                  className="relative rounded-pill border border-ash bg-parchment px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-white min-w-[80px] sm:min-w-[100px]"
+      {/* Category Tabs (shown only when multiple project types exist) */}
+      {tabTypes.length > 2 && (
+        <div className="flex justify-center w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-auto">
+            <TabsList className="relative flex flex-wrap justify-center gap-2 sm:gap-4 bg-transparent border-0 p-0 h-auto w-auto">
+              {tabTypes.map((type, index) => (
+                <motion.div
+                  key={type}
+                  variants={tabVariants}
+                  initial="hidden"
+                  animate="visible"
+                  whileHover="hover"
+                  custom={index}
                 >
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
-                </TabsTrigger>
-              </motion.div>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
+                  <TabsTrigger
+                    value={type}
+                    className="relative rounded-pill border border-ash bg-parchment px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-white min-w-[80px] sm:min-w-[100px]"
+                  >
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                  </TabsTrigger>
+                </motion.div>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
+      )}
 
       {/* Search & Toolbar Bar */}
       <div className="relative rounded-3xl border border-ash bg-parchment p-4 sm:p-5 space-y-3">
@@ -116,17 +118,19 @@ export default function ProjectTabs() {
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-smoke size-4" />
             <input
               type="text"
+              aria-label="Search projects"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search DevOps projects, IaC, Kubernetes, tools..."
-              className="w-full rounded-3xl border border-ash bg-background/50 pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
+              className="w-full rounded-pill border border-ash bg-background pl-10 pr-9 py-2.5 text-base sm:text-sm text-off-black placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-smoke hover:text-off-black transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-smoke hover:text-off-black transition-colors p-1"
                 title="Clear search"
+                aria-label="Clear search"
               >
                 <X size={15} />
               </button>
@@ -139,9 +143,10 @@ export default function ProjectTabs() {
             <div className="flex items-center gap-1.5 text-xs text-smoke">
               <SlidersHorizontal size={14} className="opacity-70" />
               <select
+                aria-label="Sort projects"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'newest' | 'alphabetical')}
-                className="rounded-3xl border border-ash bg-background/50 px-2.5 py-1.5 text-xs text-off-black focus:outline-none focus:ring-2 focus:ring-lake-blue/30 cursor-pointer"
+                className="rounded-pill border border-ash bg-background px-3 py-1.5 text-xs text-off-black focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/30 cursor-pointer"
               >
                 <option value="newest">Newest First</option>
                 <option value="alphabetical">Name (A-Z)</option>

@@ -9,8 +9,8 @@ import { Sparkles } from 'lucide-react';
 
 export default function BlogHero() {
   return (
-    <div className="relative pt-4 sm:pt-6 pb-6 border-t border-ash">
-      <div className="pointer-events-none absolute inset-0 -z-10 dark:hidden">
+    <div className="relative overflow-hidden pt-4 sm:pt-6 pb-6 border-t border-ash">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden dark:hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-coral/10 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-blue/10 rounded-full blur-3xl" />
       </div>

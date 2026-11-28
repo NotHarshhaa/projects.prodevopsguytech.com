@@ -129,9 +129,9 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
         </header>
 
         {/* Content Layout Grid (Main Article + Sticky Sidebar) */}
-        <div className="pt-8 pb-12 grid grid-cols-1 xl:grid-cols-12 xl:gap-12">
+        <div className="pt-8 pb-12 grid grid-cols-1 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           {/* Main Article Prose */}
-          <div className="xl:col-span-8 2xl:col-span-9 min-w-0">
+          <div className="lg:col-span-8 xl:col-span-9 min-w-0">
             <div className="prose prose-sm sm:prose-base dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-p:text-graphite prose-li:text-graphite prose-strong:text-off-black prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-[#141418] prose-pre:border prose-pre:border-[#2d2d38] prose-pre:rounded-2xl prose-img:rounded-2xl">
               {children}
             </div>
@@ -194,7 +194,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
           </div>
 
           {/* Sticky Desktop Sidebar */}
-          <aside className="hidden xl:block xl:col-span-4 2xl:col-span-3 space-y-6">
+          <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 space-y-6">
             <div className="sticky top-24 space-y-6">
               {/* Author Card */}
               {authorDetails && authorDetails.length > 0 && (

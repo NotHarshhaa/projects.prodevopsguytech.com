@@ -10,7 +10,7 @@ const ContentSecurityPolicy = `
   script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app us.umami.is cloud.umami.is app.posthog.com;
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
-  media-src *.s3.amazonaws.com;
+  media-src 'self' *.s3.amazonaws.com;
   connect-src * app.posthog.com us.umami.is cloud.umami.is;
   font-src 'self';
   frame-src giscus.app;

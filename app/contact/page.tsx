@@ -71,7 +71,7 @@ export default function ContactPage() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 placeholder="Your name"
-                className="w-full rounded-3xl border border-ash bg-parchment px-4 py-3 text-sm text-off-black shadow-sm transition-colors placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/20"
+                className="w-full rounded-3xl border border-ash bg-background px-4 py-3 text-base sm:text-sm text-off-black shadow-sm transition-colors placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/20"
               />
             </div>
 
@@ -87,7 +87,7 @@ export default function ContactPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@example.com"
-                className="w-full rounded-3xl border border-ash bg-parchment px-4 py-3 text-sm text-off-black shadow-sm transition-colors placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/20"
+                className="w-full rounded-3xl border border-ash bg-background px-4 py-3 text-base sm:text-sm text-off-black shadow-sm transition-colors placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/20"
               />
             </div>
 
@@ -103,7 +103,7 @@ export default function ContactPage() {
                 required
                 rows={5}
                 placeholder="What's on your mind? Tell me about your project or inquiry..."
-                className="w-full rounded-3xl border border-ash bg-parchment px-4 py-3 text-sm text-off-black shadow-sm transition-colors placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/20"
+                className="w-full rounded-3xl border border-ash bg-background px-4 py-3 text-base sm:text-sm text-off-black shadow-sm transition-colors placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/20"
               />
             </div>
 

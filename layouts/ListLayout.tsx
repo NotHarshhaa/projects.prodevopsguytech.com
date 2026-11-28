@@ -192,7 +192,7 @@ export default function ListLayout({
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Search guides, tutorials, Terraform, Kubernetes, AWS..."
-              className="w-full rounded-3xl border border-ash bg-background/50 pl-10 pr-9 py-2.5 text-sm text-off-black placeholder:text-smoke focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
+              className="w-full rounded-pill border border-ash bg-background pl-10 pr-9 py-2.5 text-base sm:text-sm text-off-black placeholder:text-smoke focus:border-lake-blue focus:outline-none focus:ring-2 focus:ring-lake-blue/30 transition-all"
             />
             {searchValue && (
               <button
@@ -200,6 +200,7 @@ export default function ListLayout({
                 onClick={() => setSearchValue('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-smoke hover:text-off-black transition-colors p-1"
                 title="Clear search"
+                aria-label="Clear search"
               >
                 <X size={15} />
               </button>
@@ -419,15 +420,13 @@ export default function ListLayout({
               return (
                 <motion.article
                   key={path}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.25) }}
-                  whileHover={{ y: -4 }}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-ash bg-parchment p-5 sm:p-6 transition-all duration-300 overflow-hidden h-full"
+                  transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.2) }}
+                  whileHover={{ y: -3 }}
+                  className="group relative flex flex-col justify-between rounded-3xl border border-ash bg-parchment p-5 sm:p-6 transition-colors duration-200 hover:border-lake-blue/50 h-full"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-lake-blue opacity-60 group-hover:opacity-100 transition-opacity" />
-
                   <div className="flex flex-col flex-1">
                     <div className="flex items-center justify-between text-xs text-smoke mb-3">
                       <time dateTime={date} className="inline-flex items-center gap-1.5 font-medium">
