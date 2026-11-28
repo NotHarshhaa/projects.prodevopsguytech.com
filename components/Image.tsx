@@ -1,24 +1,14 @@
 import NextImage, { ImageProps } from 'next/image'
 
-const basePath = process.env.BASE_PATH
+const basePath = process.env.BASE_PATH || ''
 
 const Image = ({ src, alt, ...rest }: ImageProps) => {
-  // Ekstrak nama file dari src
-  const fileName = src?.toString().split('/').pop()?.split('.')[0] || ''
+  const resolvedSrc =
+    typeof src === 'string' && src.startsWith('/') && basePath && !src.startsWith(basePath)
+      ? `${basePath}${src}`
+      : src
 
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <NextImage
-        src={`${basePath || ''}${src}`}
-        alt={alt || fileName}
-        className='mb-0'
-        {...rest} 
-      />
-      <p className="mt-2 text-gray-500 text-xs">
-        {alt}
-      </p>
-    </div>
-  )
+  return <NextImage src={resolvedSrc} alt={alt} {...rest} />
 }
 
 export default Image

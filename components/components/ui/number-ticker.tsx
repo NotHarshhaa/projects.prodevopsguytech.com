@@ -27,10 +27,11 @@ export default function NumberTicker({
   const isInView = useInView(ref, { once: true, margin: "0px" });
 
   useEffect(() => {
-    isInView &&
-      setTimeout(() => {
-        motionValue.set(direction === "down" ? 0 : value);
-      }, delay * 1000);
+    if (!isInView) return;
+    const timer = setTimeout(() => {
+      motionValue.set(direction === "down" ? 0 : value);
+    }, delay * 1000);
+    return () => clearTimeout(timer);
   }, [motionValue, isInView, delay, value, direction]);
 
   useEffect(
@@ -49,10 +50,12 @@ export default function NumberTicker({
   return (
     <span
       className={cn(
-        "inline-block tabular-nums tracking-wider text-black dark:text-white",
+        "inline-block tabular-nums tracking-wider text-off-black",
         className,
       )}
       ref={ref}
-    />
+    >
+      {direction === "down" ? value : 0}
+    </span>
   );
 }

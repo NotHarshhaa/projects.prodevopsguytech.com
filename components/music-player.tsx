@@ -35,47 +35,52 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
     isLoading,
     volume,
     isMuted,
+    isRepeat,
+    isShuffle,
     play,
-    pause,
     togglePlayPause,
     skipBack,
     skipForward,
     seek,
     setVolume,
     toggleMute,
+    toggleRepeat,
+    toggleShuffle,
   } = useMusicPlayer();
 
   const [showPlaylist, setShowPlaylist] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
-  const [isRepeat, setIsRepeat] = useState(false);
-  const [isShuffle, setIsShuffle] = useState(false);
 
   useEffect(() => {
     const checkIsDesktop = () => {
       setIsDesktop(window.innerWidth >= 768);
     };
-    
+
     checkIsDesktop();
     window.addEventListener('resize', checkIsDesktop);
-    
+
     return () => {
       window.removeEventListener('resize', checkIsDesktop);
     };
   }, []);
 
   const isCompact = compact || !isDesktop;
-  const currentSong = playlist[currentSongIndex];
+  const currentSong = playlist[currentSongIndex] || playlist[0];
+  const progressPercent = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
   const formatTime = (time: number) => {
+    if (!Number.isFinite(time) || time < 0) return '0:00';
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (duration <= 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const percent = (e.clientX - rect.left) / rect.width;
+    if (rect.width <= 0) return;
+    const percent = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     seek(percent * duration);
   };
 
@@ -89,8 +94,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
     setVolume(value[0]);
   };
 
+  if (!currentSong) return null;
+
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className={cn(
@@ -103,14 +110,14 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
           // Desktop Layout
           <div className="flex gap-6">
             {/* Left Section - Album Art */}
-            <motion.div 
+            <motion.div
               className="relative aspect-square w-64 shrink-0 overflow-hidden rounded-lg shadow-lg"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
               <Image
-                src={currentSong.thumbnail || '/placeholder.svg'}
-                alt="Album art"
+                src={currentSong.thumbnail || '/avatar-us.png'}
+                alt={currentSong.title}
                 fill
                 className="object-cover"
               />
@@ -141,15 +148,15 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 >
                   <motion.div
                     className="absolute h-full rounded-full bg-lake-blue"
-                    style={{ width: `${(currentTime / duration) * 100}%` }}
+                    style={{ width: `${progressPercent}%` }}
                     variants={progressVariants}
                     initial="initial"
                     animate="animate"
                     transition={{ duration: 0.3 }}
                   />
-                  <div 
+                  <div
                     className="absolute -top-2 h-5 w-5 -translate-x-1/2 opacity-0 transition-opacity group-hover:opacity-100"
-                    style={{ left: `${(currentTime / duration) * 100}%` }}
+                    style={{ left: `${progressPercent}%` }}
                   >
                     <div className="h-full w-full rounded-full border-2 border-parchment bg-lake-blue shadow-lg" />
                   </div>
@@ -164,18 +171,23 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <motion.button
+                    type="button"
+                    aria-label="Toggle shuffle"
+                    aria-pressed={isShuffle}
                     className={cn(
                       "text-graphite hover:text-off-black",
                       isShuffle && "text-lake-blue"
                     )}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    onClick={() => setIsShuffle(!isShuffle)}
+                    onClick={toggleShuffle}
                   >
                     <Shuffle className="h-5 w-5" />
                   </motion.button>
 
-                  <motion.button 
+                  <motion.button
+                    type="button"
+                    aria-label="Previous track"
                     className="text-graphite hover:text-off-black"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -183,8 +195,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   >
                     <SkipBack className="h-5 w-5" />
                   </motion.button>
-                  
+
                   <motion.button
+                    type="button"
+                    aria-label={isPlaying ? "Pause" : "Play"}
                     className="flex h-12 w-12 items-center justify-center rounded-full bg-lake-blue text-white shadow-md hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -198,8 +212,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                       <CirclePlay className="h-6 w-6" />
                     )}
                   </motion.button>
-                  
-                  <motion.button 
+
+                  <motion.button
+                    type="button"
+                    aria-label="Next track"
                     className="text-graphite hover:text-off-black"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -209,13 +225,16 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
 
                   <motion.button
+                    type="button"
+                    aria-label="Toggle repeat"
+                    aria-pressed={isRepeat}
                     className={cn(
                       "text-graphite hover:text-off-black",
                       isRepeat && "text-lake-blue"
                     )}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    onClick={() => setIsRepeat(!isRepeat)}
+                    onClick={toggleRepeat}
                   >
                     <Repeat className="h-5 w-5" />
                   </motion.button>
@@ -223,6 +242,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
 
                 <div className="flex items-center gap-3">
                   <motion.button
+                    type="button"
+                    aria-label={isMuted ? "Unmute" : "Mute"}
                     className="text-graphite hover:text-off-black"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -258,6 +279,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 <div className="max-h-[280px] space-y-0.5 overflow-y-auto">
                   {playlist.map((song, index) => (
                     <motion.button
+                      type="button"
                       key={song.id}
                       variants={playlistItemVariants}
                       initial="hidden"
@@ -270,20 +292,20 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                       )}
                     >
                       <div className="flex items-center gap-3">
-                        <motion.div 
+                        <motion.div
                           className="relative h-10 w-10 overflow-hidden rounded-md"
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
                           <Image
-                            src={song.thumbnail || '/placeholder.svg'}
+                            src={song.thumbnail || '/avatar-us.png'}
                             alt={song.title}
                             fill
                             className="object-cover"
                           />
                           {currentSongIndex === index && isPlaying && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-off-black/40">
-                              <div className="h-3 w-3 animate-pulse rounded-full bg-parchment" />
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+                              <div className="h-3 w-3 animate-pulse rounded-full bg-white" />
                             </div>
                           )}
                         </motion.div>
@@ -291,8 +313,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                         <div className="flex-1 text-left min-w-0">
                           <p className={cn(
                             "font-medium truncate",
-                            currentSongIndex === index 
-                              ? "text-lake-blue" 
+                            currentSongIndex === index
+                              ? "text-lake-blue"
                               : "text-off-black"
                           )}>
                             {song.title}
@@ -312,14 +334,14 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
           // Mobile Layout
           <div className="flex items-center gap-2">
             {/* Album Art */}
-            <motion.div 
+            <motion.div
               className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md shadow-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               <Image
-                src={currentSong.thumbnail || '/placeholder.svg'}
-                alt="Album art"
+                src={currentSong.thumbnail || '/avatar-us.png'}
+                alt={currentSong.title}
                 fill
                 className="object-cover"
               />
@@ -352,7 +374,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
               >
                 <motion.div
                   className="absolute h-full rounded-full bg-lake-blue"
-                  style={{ width: `${(currentTime / duration) * 100}%` }}
+                  style={{ width: `${progressPercent}%` }}
                   variants={progressVariants}
                   initial="initial"
                   animate="animate"
@@ -363,7 +385,9 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
               {/* Controls */}
               <div className="flex items-center justify-between mt-1">
                 <div className="flex items-center gap-1">
-                  <motion.button 
+                  <motion.button
+                    type="button"
+                    aria-label="Previous track"
                     className="text-graphite hover:text-off-black p-1"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -371,8 +395,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   >
                     <SkipBack className="h-3 w-3" />
                   </motion.button>
-                  
+
                   <motion.button
+                    type="button"
+                    aria-label={isPlaying ? "Pause" : "Play"}
                     className="flex h-6 w-6 items-center justify-center rounded-full bg-lake-blue text-white shadow-sm hover:bg-lake-blue/90"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -386,8 +412,10 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                       <CirclePlay className="h-3 w-3" />
                     )}
                   </motion.button>
-                  
-                  <motion.button 
+
+                  <motion.button
+                    type="button"
+                    aria-label="Next track"
                     className="text-graphite hover:text-off-black p-1"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -397,6 +425,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                   </motion.button>
 
                   <motion.button
+                    type="button"
+                    aria-label={isMuted ? "Unmute" : "Mute"}
                     className="text-graphite hover:text-off-black p-1"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -411,13 +441,14 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 </div>
 
                 <Button
+                  type="button"
                   variant="ghost"
                   size="sm"
                   className="h-6 rounded-pill px-2 text-[10px] font-medium text-smoke hover:bg-periwinkle-mist/30"
                   onClick={() => setShowPlaylist(!showPlaylist)}
                 >
                   Playlist
-                  <ChevronDown className="ml-1 h-2 w-2" />
+                  <ChevronDown className={cn("ml-1 h-2.5 w-2.5 transition-transform", showPlaylist && "rotate-180")} />
                 </Button>
               </div>
             </div>
@@ -439,6 +470,7 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                 <div className="space-y-0.5 max-h-36 overflow-y-auto">
                   {playlist.map((song, index) => (
                     <motion.button
+                      type="button"
                       key={song.id}
                       variants={playlistItemVariants}
                       initial="hidden"
@@ -451,20 +483,20 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                       )}
                     >
                       <div className="flex items-center gap-2">
-                        <motion.div 
+                        <motion.div
                           className="relative h-6 w-6 overflow-hidden rounded"
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
                           <Image
-                            src={song.thumbnail || '/placeholder.svg'}
+                            src={song.thumbnail || '/avatar-us.png'}
                             alt={song.title}
                             fill
                             className="object-cover"
                           />
                           {currentSongIndex === index && isPlaying && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-off-black/40">
-                              <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-parchment" />
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+                              <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
                             </div>
                           )}
                         </motion.div>
@@ -472,8 +504,8 @@ export default function MusicPlayer({ compact = false }: { compact?: boolean } =
                         <div className="flex-1 text-left min-w-0">
                           <p className={cn(
                             "text-xs font-medium truncate",
-                            currentSongIndex === index 
-                              ? "text-lake-blue" 
+                            currentSongIndex === index
+                              ? "text-lake-blue"
                               : "text-off-black"
                           )}>
                             {song.title}

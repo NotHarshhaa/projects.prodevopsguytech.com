@@ -4,6 +4,7 @@ import Link from './Link';
 import Image from 'next/image';
 import headerNavLinks from '@/data/headerNavLinks';
 import siteMetadata from '@/data/siteMetadata';
+import allProjects from '@/data/project.json';
 import {
   Menu,
   X,
@@ -16,7 +17,6 @@ import {
   Bot,
   Mail,
   Library,
-  Terminal,
   Sparkles,
   Star,
   Radio,
@@ -43,8 +43,8 @@ const NAV_DETAILS: Record<string, NavItemMeta> = {
   },
   Projects: {
     icon: Layers,
-    desc: '70+ Production DevOps repos',
-    badge: '70+',
+    desc: `${allProjects.length}+ Production DevOps repos`,
+    badge: `${allProjects.length}+`,
     accent: 'periwinkle-mist',
   },
   Guides: {
@@ -112,7 +112,7 @@ export default function MobileDropdownNav() {
           animate={{ rotate: open ? 90 : 0 }}
           transition={{ duration: 0.2, ease: 'easeInOut' }}
         >
-          {open ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
+          {open ? <X className="size-4" /> : <Menu className="size-4" />}
         </motion.div>
       </Button>
 
@@ -139,14 +139,14 @@ export default function MobileDropdownNav() {
                 duration: 0.24,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="fixed inset-x-3 top-[58px] z-50 max-w-lg mx-auto rounded-3xl border border-ash bg-parchment/95 backdrop-blur-xl shadow-md p-4 sm:p-5 max-h-[calc(100vh-76px)] overflow-y-auto flex flex-col gap-4.5"
+              className="fixed inset-x-3 top-[58px] z-50 max-w-lg mx-auto rounded-3xl border border-ash bg-parchment/95 backdrop-blur-xl shadow-md p-4 sm:p-5 max-h-[calc(100vh-76px)] overflow-y-auto flex flex-col gap-4"
             >
               {/* Dropdown Top Bar */}
               <div className="flex items-center justify-between pb-3 border-b border-ash">
                 <div className="flex items-center gap-2.5">
                   <div className="relative size-8 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 flex items-center justify-center shrink-0 border border-ash/80">
                     <Image
-                      src="/static/images/logo.png"
+                      src="/avatar-us.png"
                       alt="ProDevOpsGuy Logo"
                       width={32}
                       height={32}
@@ -165,12 +165,13 @@ export default function MobileDropdownNav() {
 
                 {/* Live System Status Pill */}
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill text-[10px] font-medium bg-mint/30 text-off-black border border-mint/30 uppercase tracking-tight">
-                    <span className="size-1.5 rounded-full bg-mint animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill text-[10px] font-medium bg-mint/30 text-off-black border border-mint/40 uppercase tracking-tight">
+                    <span className="size-1.5 rounded-full bg-emerald-600 dark:bg-mint animate-pulse" />
                     <span>Live</span>
                   </span>
 
                   <button
+                    type="button"
                     onClick={() => setOpen(false)}
                     className="p-1 rounded-pill text-smoke hover:text-off-black transition-colors"
                     aria-label="Close menu"

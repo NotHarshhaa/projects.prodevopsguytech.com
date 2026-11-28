@@ -4,14 +4,14 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 })
 
-// Updated: Added cloud.umami.is for Umami analytics support
+// Updated: Added us.umami.is / cloud.umami.is for Umami analytics support
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app cloud.umami.is app.posthog.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app us.umami.is cloud.umami.is app.posthog.com;
   style-src 'self' 'unsafe-inline';
   img-src * blob: data:;
   media-src *.s3.amazonaws.com;
-  connect-src * app.posthog.com cloud.umami.is;
+  connect-src * app.posthog.com us.umami.is cloud.umami.is;
   font-src 'self';
   frame-src giscus.app;
 `
@@ -71,10 +71,16 @@ module.exports = () => {
     turbopack: {},
     images: {
       remotePatterns: [
-        {
-          protocol: 'https',
-          hostname: 'picsum.photos',
-        },
+        { protocol: 'https', hostname: 'picsum.photos' },
+        { protocol: 'https', hostname: 'imgur.com' },
+        { protocol: 'https', hostname: 'i.imgur.com' },
+        { protocol: 'https', hostname: 'miro.medium.com' },
+        { protocol: 'https', hostname: 'cdn.hashnode.com' },
+        { protocol: 'https', hostname: 'res.cloudinary.com' },
+        { protocol: 'https', hostname: 'user-images.githubusercontent.com' },
+        { protocol: 'https', hostname: 'github.com' },
+        { protocol: 'https', hostname: 'img.youtube.com' },
+        { protocol: 'https', hostname: 'img.shields.io' },
       ],
       unoptimized,
     },

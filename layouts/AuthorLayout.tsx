@@ -16,8 +16,6 @@ import {
   Briefcase,
   Copy,
   Check,
-  FileText,
-  Mail,
   Send,
   Cpu
 } from 'lucide-react';
@@ -38,14 +36,22 @@ const CORE_EXPERTISE = [
 ];
 
 export default function AuthorLayout({ children, content }: Props) {
-  const { name, avatar, occupation, company, email, twitter, linkedin, github, youtube } = content;
+  const { name, avatar, occupation, company, email, twitter, linkedin, github } = content;
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopyEmail = () => {
-    if (email) {
-      navigator.clipboard.writeText(email);
+  const activeEmail = email || siteMetadata.email;
+  const activeGithub = github || siteMetadata.github;
+  const activeLinkedin = linkedin || siteMetadata.linkedin;
+  const activeTwitter = twitter || siteMetadata.twitter;
+
+  const handleCopyEmail = async () => {
+    if (!activeEmail) return;
+    try {
+      await navigator.clipboard?.writeText(activeEmail);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard unavailable
     }
   };
 
@@ -53,8 +59,9 @@ export default function AuthorLayout({ children, content }: Props) {
     <div className="max-w-page mx-auto space-y-10 sm:space-y-14">
       {/* Header Section */}
       <div className="relative pt-4 sm:pt-6 pb-6 border-t border-ash">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-coral/8 rounded-full blur-3xl" />
+        {/* Ambient washes (hidden in dark mode for clean contrast) */}
+        <div className="pointer-events-none absolute inset-0 -z-10 dark:hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-coral/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-blue/10 rounded-full blur-3xl" />
         </div>
 
@@ -66,7 +73,7 @@ export default function AuthorLayout({ children, content }: Props) {
         >
           <Badge
             variant="accent"
-            className="rounded-pill px-4 py-1 text-xs uppercase tracking-tight inline-flex items-center gap-1.5"
+            className="rounded-pill px-4 py-1 text-xs uppercase tracking-tight inline-flex items-center gap-1.5 font-mono"
           >
             <Sparkles size={12} />
             Engineer, Architect & Mentor
@@ -78,8 +85,8 @@ export default function AuthorLayout({ children, content }: Props) {
               {name || 'ProDevOpsGuy'}
             </span>
           </h1>
-          <p className="text-sm text-graphite leading-relaxed">
-            Building reliable cloud infrastructure, automating production deployments, and empowering the global DevOps community.
+          <p className="text-sm text-graphite leading-relaxed max-w-3xl">
+            Building reliable cloud infrastructure, automating production deployments, and empowering the global DevOps community with real-world engineering guides.
           </p>
         </motion.div>
       </div>
@@ -93,22 +100,19 @@ export default function AuthorLayout({ children, content }: Props) {
           transition={{ duration: 0.5 }}
           className="lg:col-span-4 sticky top-24 space-y-5"
         >
-          <div className="relative group rounded-3xl border border-ash bg-parchment p-6 sm:p-8 transition-all duration-300 overflow-hidden text-center">
-            {/* Ambient Background Glow */}
-            <div className="pointer-events-none absolute -inset-0.5 bg-lake-blue/10 rounded-3xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500" />
-
+          <div className="relative group rounded-2xl border border-ash/80 bg-card/60 dark:bg-card/40 backdrop-blur-sm p-6 sm:p-8 transition-all duration-300 overflow-hidden text-center shadow-sm hover:border-lake-blue/40">
             <div className="relative z-10 flex flex-col items-center">
-              {/* Avatar with Radiant Glow */}
+              {/* Brand Logo / Avatar Badge */}
               {avatar && (
                 <div className="relative mb-5">
-                  <div className="absolute -inset-1 rounded-full bg-lake-blue/20 blur opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative size-36 sm:size-40 rounded-full p-1 bg-parchment border border-ash overflow-hidden">
+                  <div className="relative size-28 sm:size-32 rounded-2xl p-2.5 bg-off-black dark:bg-[#201f1e] border border-ash/80 shadow-md flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-300">
                     <Image
                       src={avatar}
-                      alt="avatar"
-                      width={160}
-                      height={160}
-                      className="size-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      alt={name || 'ProDevOpsGuy'}
+                      width={120}
+                      height={120}
+                      className="size-full object-contain"
+                      priority
                     />
                   </div>
                 </div>
@@ -116,41 +120,40 @@ export default function AuthorLayout({ children, content }: Props) {
 
               {/* Name & Title */}
               <h2 className="text-2xl font-serif font-normal text-off-black mb-1">
-                {name}
+                {name || 'ProDevOpsGuy'}
               </h2>
 
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-lake-blue mb-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-lake-blue mb-1">
                 <Briefcase size={13} />
-                <span>{occupation}</span>
+                <span>{occupation || 'Cloud & DevOps Architect'}</span>
               </div>
 
               {company && (
-                <div className="inline-flex items-center gap-1 text-xs text-smoke mb-4">
+                <div className="inline-flex items-center gap-1 text-xs font-mono text-smoke mb-4">
                   <Building size={12} />
                   <span>{company}</span>
                 </div>
               )}
 
               {/* Status Badge */}
-              <div className="inline-flex items-center gap-1.5 rounded-pill border border-mint/30 bg-mint/20 px-3 py-1 text-[11px] font-medium uppercase tracking-tight text-off-black">
-                <span className="size-2 rounded-full bg-mint animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 rounded-pill border border-mint/40 bg-mint/15 px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-off-black mb-5">
+                <span className="size-2 rounded-full bg-emerald-600 dark:bg-mint animate-pulse" />
                 <span>Open for Collaboration</span>
               </div>
 
               {/* Social Icons Strip */}
-              <div className="flex flex-wrap justify-center gap-3 mb-5 p-2.5 rounded-3xl bg-periwinkle-mist/30 border border-ash w-full">
-                {github && <SocialIcon kind="github" href={github} size={5} />}
-                {linkedin && <SocialIcon kind="linkedin" href={linkedin} size={5} />}
-                {twitter && <SocialIcon kind="x" href={twitter} size={5} />}
-                {youtube && <SocialIcon kind="youtube" href={youtube} size={5} />}
-                {email && <SocialIcon kind="mail" href={`mailto:${email}`} size={5} />}
+              <div className="flex flex-wrap justify-center gap-2 mb-5 w-full">
+                {activeGithub && <SocialIcon kind="github" href={activeGithub} size={4} />}
+                {activeLinkedin && <SocialIcon kind="linkedin" href={activeLinkedin} size={4} />}
+                {activeTwitter && <SocialIcon kind="x" href={activeTwitter} size={4} />}
+                {activeEmail && <SocialIcon kind="mail" href={`mailto:${activeEmail}`} size={4} />}
               </div>
 
-              {/* Action Buttons: GitHub Follow & Resume / CV */}
+              {/* Action Buttons */}
               <div className="space-y-2 w-full">
-                {github && (
-                  <Button asChild variant="outline" className="w-full rounded-pill border-ash bg-transparent hover:bg-periwinkle-mist/30 text-off-black font-medium text-xs uppercase tracking-tight">
-                    <Link href={github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
+                {activeGithub && (
+                  <Button asChild variant="outline" className="w-full rounded-pill border-ash bg-card/70 hover:bg-periwinkle-mist/30 text-off-black font-mono text-xs uppercase tracking-tight h-10">
+                    <Link href={activeGithub} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
                       <Github size={14} />
                       <span>Follow on GitHub</span>
                       <ExternalLink size={12} className="opacity-60" />
@@ -159,15 +162,15 @@ export default function AuthorLayout({ children, content }: Props) {
                 )}
 
                 <div className="grid grid-cols-2 gap-2">
-                  {email && (
+                  {activeEmail && (
                     <Button
                       type="button"
                       variant="ghost"
                       onClick={handleCopyEmail}
-                      className="rounded-pill border border-ash bg-periwinkle-mist/20 text-xs font-medium h-9"
+                      className="rounded-pill border border-ash bg-card/70 hover:bg-periwinkle-mist/30 text-xs font-mono font-medium h-9"
                     >
                       {copiedEmail ? (
-                        <div className="flex items-center gap-1 text-mint">
+                        <div className="flex items-center gap-1 text-emerald-700 dark:text-mint">
                           <Check size={13} />
                           <span>Copied!</span>
                         </div>
@@ -181,7 +184,7 @@ export default function AuthorLayout({ children, content }: Props) {
                   )}
 
                   {siteMetadata.CVUrl && (
-                    <Button asChild variant="ghost" className="rounded-pill border border-ash bg-periwinkle-mist/20 text-xs font-medium h-9">
+                    <Button asChild variant="ghost" className="rounded-pill border border-ash bg-card/70 hover:bg-periwinkle-mist/30 text-xs font-mono font-medium h-9">
                       <Link href={siteMetadata.CVUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-smoke hover:text-off-black">
                         <Send size={13} className="text-lake-blue" />
                         <span>Telegram</span>
@@ -194,8 +197,8 @@ export default function AuthorLayout({ children, content }: Props) {
           </div>
 
           {/* Core Expertise Tags Mini Card */}
-          <div className="rounded-3xl border border-ash bg-parchment p-5 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-smoke">
+          <div className="rounded-2xl border border-ash/80 bg-card/60 dark:bg-card/40 p-5 space-y-3 shadow-sm">
+            <div className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wider text-smoke">
               <Cpu size={14} className="text-lake-blue" />
               <span>Core Stack Focus</span>
             </div>
@@ -203,7 +206,7 @@ export default function AuthorLayout({ children, content }: Props) {
               {CORE_EXPERTISE.map((skill) => (
                 <span
                   key={skill}
-                  className="px-2.5 py-1 rounded-pill text-xs font-medium bg-periwinkle-mist/30 text-graphite border border-ash uppercase tracking-tight"
+                  className="px-2.5 py-1 rounded-pill text-[11px] font-mono bg-parchment/80 dark:bg-ash/25 text-graphite border border-ash/60 uppercase tracking-tight"
                 >
                   {skill}
                 </span>
@@ -217,14 +220,9 @@ export default function AuthorLayout({ children, content }: Props) {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="lg:col-span-8 space-y-8"
+          className="lg:col-span-8 space-y-8 sm:space-y-10"
         >
-          {/* Biography Article Container */}
-          <div className="relative rounded-3xl border border-ash bg-parchment p-6 sm:p-10">
-            <div className="prose prose-sm prose-neutral dark:prose-invert max-w-none xl:prose-lg prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-img:rounded-3xl">
-              {children}
-            </div>
-          </div>
+          {children}
         </motion.div>
       </div>
     </div>

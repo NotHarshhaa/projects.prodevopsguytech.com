@@ -69,7 +69,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
           className="rounded-pill border-ash bg-transparent text-off-black hover:bg-periwinkle-mist/30 uppercase tracking-tight"
         >
           <Link
-            href={currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`}
+            href={currentPage - 1 === 1 ? `/${basePath}` : `/${basePath}/page/${currentPage - 1}`}
             rel="prev"
             className="flex items-center gap-1.5 text-xs font-medium"
           >
@@ -128,11 +128,15 @@ export default function ListLayout({
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
-  const handleCopyLink = (path: string) => {
+  const handleCopyLink = async (path: string) => {
     const fullUrl = `${window.location.origin}/${path}`;
-    navigator.clipboard.writeText(fullUrl);
-    setCopiedSlug(path);
-    setTimeout(() => setCopiedSlug(null), 2000);
+    try {
+      await navigator.clipboard?.writeText(fullUrl);
+      setCopiedSlug(path);
+      setTimeout(() => setCopiedSlug(null), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
   };
 
   const filteredBlogPosts = useMemo(() => {
@@ -192,6 +196,7 @@ export default function ListLayout({
             />
             {searchValue && (
               <button
+                type="button"
                 onClick={() => setSearchValue('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-smoke hover:text-off-black transition-colors p-1"
                 title="Clear search"
@@ -209,7 +214,7 @@ export default function ListLayout({
               title="List View"
               className={`inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-xs font-medium uppercase tracking-tight transition-all ${
                 viewMode === 'list'
-                  ? 'bg-background text-lake-blue shadow-xs'
+                  ? 'bg-background text-lake-blue shadow-sm'
                   : 'text-smoke hover:text-off-black'
               }`}
             >
@@ -222,7 +227,7 @@ export default function ListLayout({
               title="Grid View"
               className={`inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-xs font-medium uppercase tracking-tight transition-all ${
                 viewMode === 'grid'
-                  ? 'bg-background text-lake-blue shadow-xs'
+                  ? 'bg-background text-lake-blue shadow-sm'
                   : 'text-smoke hover:text-off-black'
               }`}
             >
@@ -242,6 +247,7 @@ export default function ListLayout({
             const isSelected = selectedTopic.toLowerCase() === topic.toLowerCase();
             return (
               <button
+                type="button"
                 key={topic}
                 onClick={() => setSelectedTopic(topic)}
                 className={`rounded-pill px-3 py-1 text-xs font-medium uppercase tracking-tight transition-all cursor-pointer ${
@@ -265,6 +271,7 @@ export default function ListLayout({
 
           {isFiltered && (
             <button
+              type="button"
               onClick={handleResetFilters}
               className="inline-flex items-center gap-1.5 text-lake-blue hover:underline font-medium cursor-pointer uppercase tracking-tight"
             >
@@ -336,7 +343,7 @@ export default function ListLayout({
                         {readingTime && (
                           <span className="inline-flex items-center gap-1.5">
                             <span className="text-ash">•</span>
-                            <Clock size={13} className="text-gold" />
+                            <Clock size={13} className="text-amber-600 dark:text-gold" />
                             <span>{readingTime.text}</span>
                           </span>
                         )}
@@ -377,7 +384,7 @@ export default function ListLayout({
                         title="Copy article link"
                       >
                         {isCopied ? (
-                          <Check size={14} className="text-mint" />
+                          <Check size={14} className="text-emerald-700 dark:text-mint" />
                         ) : (
                           <Share2 size={13} />
                         )}
@@ -467,7 +474,7 @@ export default function ListLayout({
                       className="h-9 px-3 rounded-pill text-xs text-smoke hover:text-off-black"
                     >
                       {isCopied ? (
-                        <span className="flex items-center gap-1 text-mint text-[11px]">
+                        <span className="flex items-center gap-1 text-emerald-700 dark:text-mint text-[11px]">
                           <Check size={12} /> Copied
                         </span>
                       ) : (

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/components/ui/badge';
 import { Github, Globe, File, ExternalLink, Copy, Check } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 export interface Project {
   slug: string;
@@ -24,14 +23,18 @@ export interface Project {
 export default function ProjectCardGrid({ project }: { project: Project }) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyClone = (e: React.MouseEvent) => {
+  const handleCopyClone = async (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
     if (!project.code) return;
     const cloneCmd = `git clone ${project.code}.git`;
-    navigator.clipboard.writeText(cloneCmd);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard?.writeText(cloneCmd);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
   };
 
   return (
@@ -126,8 +129,8 @@ export default function ProjectCardGrid({ project }: { project: Project }) {
           >
             {copied ? (
               <>
-                <Check size={11} className="text-mint" />
-                <span className="text-mint font-medium">Copied!</span>
+                <Check size={11} className="text-emerald-700 dark:text-mint" />
+                <span className="text-emerald-700 dark:text-mint font-medium">Copied!</span>
               </>
             ) : (
               <>

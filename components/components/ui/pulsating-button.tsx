@@ -1,10 +1,12 @@
 import React from "react";
+import { Slot } from "radix-ui";
 import { cn } from "@/components/lib/utils";
 
 interface PulsatingButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   pulseColor?: string;
   duration?: string;
+  asChild?: boolean;
 }
 
 export const PulsatingButton = React.forwardRef<
@@ -15,30 +17,40 @@ export const PulsatingButton = React.forwardRef<
     {
       className,
       children,
-      pulseColor = "#0096ff",
+      pulseColor = "rgba(43, 89, 209, 0.4)",
       duration = "1.5s",
+      asChild = false,
       ...props
     },
     ref,
   ) => {
+    const Comp = asChild ? Slot.Root : "button";
+
     return (
-      <button
-        ref={ref}
-        className={cn(
-          "relative flex cursor-pointer items-center justify-center rounded-lg bg-neutral-900 px-4 py-2 text-center text-neutral-50 dark:bg-neutral-50 dark:text-neutral-900",
-          className,
-        )}
+      <div
+        className="relative inline-flex"
         style={
           {
             "--pulse-color": pulseColor,
             "--duration": duration,
           } as React.CSSProperties
         }
-        {...props}
       >
-        <div className="relative z-10">{children}</div>
-        <div className="absolute left-1/2 top-1/2 size-full -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-lg bg-inherit" />
-      </button>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 animate-pulse rounded-pill bg-[var(--pulse-color)]"
+        />
+        <Comp
+          ref={ref}
+          className={cn(
+            "relative z-10 inline-flex cursor-pointer items-center justify-center rounded-pill bg-lake-blue px-6 py-3 text-center text-sm font-medium uppercase tracking-tight text-white transition-colors hover:bg-lake-blue/90",
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </Comp>
+      </div>
     );
   },
 );

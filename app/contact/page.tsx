@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/components/ui/button';
 
 export default function ContactPage() {
@@ -111,7 +111,7 @@ export default function ContactPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 rounded-pill bg-lake-blue px-6 py-3 text-sm font-medium uppercase tracking-tight text-parchment shadow-md shadow-lake-blue/20 transition-all hover:shadow-lg hover:shadow-lake-blue/30 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
+                className="inline-flex items-center gap-2 rounded-pill bg-lake-blue px-6 py-3 text-sm font-medium uppercase tracking-tight text-white shadow-md shadow-lake-blue/20 transition-all hover:shadow-lg hover:shadow-lake-blue/30 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
               >
                 {isSubmitting ? (
                   <>
@@ -131,9 +131,9 @@ export default function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, y: 11 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2.5 rounded-3xl border border-mint/30 bg-mint/20 p-4 text-sm text-off-black"
+                className="flex items-center gap-2.5 rounded-3xl border border-mint/40 bg-mint/20 p-4 text-sm text-off-black"
               >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-mint" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 dark:text-mint" />
                 <span>Thank you! Your message has been sent successfully. I will get back to you soon.</span>
               </motion.div>
             )}
@@ -142,9 +142,9 @@ export default function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, y: 11 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2.5 rounded-3xl border border-coral/30 bg-coral/20 p-4 text-sm text-off-black"
+                className="flex items-center gap-2.5 rounded-3xl border border-coral/40 bg-coral/20 p-4 text-sm text-off-black"
               >
-                <AlertCircle className="h-5 w-5 shrink-0 text-coral" />
+                <AlertCircle className="h-5 w-5 shrink-0 text-crimson dark:text-coral" />
                 <span>{error}</span>
               </motion.div>
             )}

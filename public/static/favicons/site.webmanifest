@@ -1,14 +1,14 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "ProDevOpsGuy Tech Projects",
+  "short_name": "ProDevOpsGuy",
   "icons": [
     {
-      "src": "/android-chrome-96x96.png",
+      "src": "/static/favicons/android-chrome-96x96.png",
       "sizes": "96x96",
       "type": "image/png"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#f6f3f1",
+  "background_color": "#f6f3f1",
   "display": "standalone"
 }

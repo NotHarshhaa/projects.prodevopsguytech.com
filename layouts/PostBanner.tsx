@@ -1,16 +1,13 @@
 import { ReactNode } from 'react';
 import Image from '@/components/Image';
-import Bleed from 'pliny/ui/Bleed';
 import { CoreContent } from 'pliny/utils/contentlayer';
 import type { Blog } from 'contentlayer/generated';
 import Comments from '@/components/Comments';
 import Link from '@/components/Link';
-import SectionContainer from '@/components/SectionContainer';
 import siteMetadata from '@/data/siteMetadata';
 import ScrollTopAndComment from '@/components/ScrollTopAndComment';
 import { Calendar, Clock, ChevronLeft, ChevronRight, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/components/ui/button';
-import { Badge } from '@/components/components/ui/badge';
 import { formatDate } from 'pliny/utils/formatDate';
 
 interface LayoutProps {
@@ -26,9 +23,9 @@ export default function PostBanner({ content, next, prev, children }: LayoutProp
     images && images.length > 0 ? images[0] : 'https://picsum.photos/seed/picsum/1200/600';
 
   return (
-    <SectionContainer>
+    <>
       <ScrollTopAndComment />
-      <article className="mx-auto w-full max-w-4xl xl:max-w-6xl 2xl:max-w-7xl py-4 sm:py-6">
+      <article className="mx-auto w-full max-w-4xl xl:max-w-6xl py-4 sm:py-6">
         {/* Breadcrumb Navigation */}
         <div className="flex items-center justify-between pb-6 border-t border-ash pt-8 text-xs text-smoke">
           <nav className="flex items-center gap-1.5">
@@ -67,7 +64,7 @@ export default function PostBanner({ content, next, prev, children }: LayoutProp
               {readingTime && (
                 <div className="flex items-center gap-1.5">
                   <span className="text-ash">•</span>
-                  <Clock size={14} className="text-gold" />
+                  <Clock size={14} className="text-amber-600 dark:text-gold" />
                   <span>{readingTime.text}</span>
                 </div>
               )}
@@ -118,6 +115,6 @@ export default function PostBanner({ content, next, prev, children }: LayoutProp
           </footer>
         )}
       </article>
-    </SectionContainer>
+    </>
   );
 }

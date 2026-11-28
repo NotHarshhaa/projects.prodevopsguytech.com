@@ -3,7 +3,6 @@ import 'pliny/search/algolia.css';
 import 'remark-github-blockquote-alert/alert.css';
 
 import { JetBrains_Mono, Libre_Baskerville } from 'next/font/google';
-// import { Analytics, AnalyticsConfig } from 'pliny/analytics';
 import { CSPostHogProvider } from './providers';
 import { SearchProvider, SearchConfig } from 'pliny/search';
 import Header from '@/components/Header';
@@ -11,10 +10,10 @@ import SectionContainer from '@/components/SectionContainer';
 import Footer from '@/components/Footer';
 import siteMetadata from '@/data/siteMetadata';
 import { ThemeProviders } from './theme-providers';
-import { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { MusicPlayerProvider } from '@/components/MusicPlayerContext';
-import { Analytics } from "@vercel/analytics/react"
-import { cn } from "@/components/lib/utils";
+import { Analytics } from '@vercel/analytics/react';
+import { cn } from '@/components/lib/utils';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -29,6 +28,15 @@ const libreBaskerville = Libre_Baskerville({
   variable: '--font-libre-baskerville',
 });
 
+const basePath = process.env.BASE_PATH || '';
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f3f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#1a1918' },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
@@ -36,6 +44,21 @@ export const metadata: Metadata = {
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
+  icons: {
+    icon: [
+      { url: `${basePath}/static/favicons/favicon-32x32.png`, sizes: '32x32', type: 'image/png' },
+      { url: `${basePath}/static/favicons/favicon-16x16.png`, sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [{ url: `${basePath}/static/favicons/apple-touch-icon.png`, sizes: '76x76' }],
+    other: [
+      {
+        rel: 'mask-icon',
+        url: `${basePath}/static/favicons/safari-pinned-tab.svg`,
+        color: '#2b59d1',
+      },
+    ],
+  },
+  manifest: `${basePath}/static/favicons/site.webmanifest`,
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
@@ -70,54 +93,25 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const basePath = process.env.BASE_PATH || '';
-
   return (
     <html
       lang={siteMetadata.language}
-      className={cn("scroll-smooth", jetbrainsMono.variable, libreBaskerville.variable, "font-mono")}
+      className={cn('scroll-smooth', jetbrainsMono.variable, libreBaskerville.variable, 'font-mono')}
       suppressHydrationWarning
     >
-      <link
-        rel="apple-touch-icon"
-        sizes="76x76"
-        href={`${basePath}/static/favicons/apple-touch-icon.png`}
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href={`${basePath}/static/favicons/favicon-32x32.png`}
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href={`${basePath}/static/favicons/favicon-16x16.png`}
-      />
-      <link rel="manifest" href={`${basePath}/static/favicons/site.webmanifest`} />
-      <link
-        rel="mask-icon"
-        href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-        color="#2b59d1"
-      />
-      <meta name="msapplication-TileColor" content="#f6f3f1" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3f1" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1918" />
-      <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-background pl-[calc(100vw-100%)] text-off-black antialiased">
         <ThemeProviders>
           <CSPostHogProvider>
-          <MusicPlayerProvider>
-            <SectionContainer>
-              <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-                <Header />
-                <main className="mb-auto">{children}</main>
-              </SearchProvider>
-              <Footer />
-              <Analytics />
-            </SectionContainer>
-          </MusicPlayerProvider>
+            <MusicPlayerProvider>
+              <SectionContainer>
+                <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+                  <Header />
+                  <main className="mb-auto">{children}</main>
+                </SearchProvider>
+                <Footer />
+                <Analytics />
+              </SectionContainer>
+            </MusicPlayerProvider>
           </CSPostHogProvider>
         </ThemeProviders>
       </body>

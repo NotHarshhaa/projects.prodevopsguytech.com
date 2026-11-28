@@ -72,12 +72,12 @@ export default function Pre({ children, className = '', ...props }: PreProps) {
           {copied ? (
             <>
               <Check size={13} className="text-emerald-400" />
-              <span className="text-emerald-400 font-sans">Copied!</span>
+              <span className="text-emerald-400 font-mono">Copied!</span>
             </>
           ) : (
             <>
               <Copy size={13} className="text-gray-400 group-hover:text-gray-200" />
-              <span className="font-sans">Copy</span>
+              <span className="font-mono">Copy</span>
             </>
           )}
         </button>

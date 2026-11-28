@@ -2,15 +2,22 @@
 
 import { Button } from "@/components/components/ui/button";
 import { Input } from "@/components/components/ui/input";
+import { Badge } from "@/components/components/ui/badge";
 import Image from "next/image";
 import { useState, useEffect, FormEvent, useRef } from "react";
 import { motion } from "framer-motion";
+import { Bot, Send, Sparkles, Info, Loader2 } from "lucide-react";
 
 type Message = {
   id: string;
   sender: "user" | "bot";
   text: string;
+  timestamp: string;
 };
+
+function formatNow() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -22,70 +29,74 @@ export default function ChatPage() {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const messageVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
   useEffect(() => {
-    const initialMessage: Message = {
-      id: "0",
-      sender: "bot",
-      text: "Hi there! Feel free to ask me anything about DevOps, cloud infrastructure, or my projects!",
-    };
-    setMessages([initialMessage]);
+    setMessages([
+      {
+        id: "welcome",
+        sender: "bot",
+        text: "Hi there! Feel free to ask me anything about DevOps, cloud infrastructure, Kubernetes, Terraform, or ProDevOpsGuy projects.",
+        timestamp: formatNow(),
+      },
+    ]);
   }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    const trimmed = input.trim();
+    if (!trimmed || isLoading) return;
 
-    const sendMessage: Message = {
-      id: Date.now().toString(),
+    const userMessage: Message = {
+      id: `user-${Date.now()}`,
       sender: "user",
-      text: input.trim(),
+      text: trimmed,
+      timestamp: formatNow(),
     };
 
-    setMessages((prev) => [...prev, sendMessage]);
+    setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
-
-    scrollToBottom();
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: sendMessage.text }),
+        body: JSON.stringify({ message: trimmed }),
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        const botMessage: Message = {
-          id: `${Date.now()}1`,
-          sender: "bot",
-          text: data.response,
-        };
-
-        setMessages((prev) => [...prev, botMessage]);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `bot-${Date.now()}`,
+            sender: "bot",
+            text: data.response,
+            timestamp: formatNow(),
+          },
+        ]);
       } else {
-        const errorMessage: Message = {
-          id: `${Date.now()}2`,
-          sender: "bot",
-          text: data.error,
-        };
-
-        setMessages((prev) => [...prev, errorMessage]);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `err-${Date.now()}`,
+            sender: "bot",
+            text: data.error || "Unable to process your question right now.",
+            timestamp: formatNow(),
+          },
+        ]);
       }
     } catch (error) {
       console.error("Error fetching chat:", error);
-      const errorMessage: Message = {
-        id: `${Date.now()}3`,
-        sender: "bot",
-        text: "An unexpected error occurred",
-      };
-      setMessages((prev) => [...prev, errorMessage]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `err-${Date.now()}`,
+          sender: "bot",
+          text: "An unexpected network error occurred. Please try again.",
+          timestamp: formatNow(),
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
@@ -93,123 +104,131 @@ export default function ChatPage() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, isLoading]);
 
   return (
-    <div>
-      <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-        <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-800 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14">Ask anything</h1>
-      </div>
-      <div className="mb-4 flex items-center">
-        <div className="flex-1 text-sm text-neutral-600 dark:text-neutral-400">
-          You can ask anything about my technical background, cloud architecture, projects, or DevOps skills.
-          <div className="relative group inline-block">
+    <div className="max-w-4xl mx-auto space-y-6 py-4 sm:py-6">
+      {/* Header */}
+      <div className="border-t border-ash pt-8 pb-4 space-y-3">
+        <Badge variant="accent" className="rounded-pill px-4 py-1 text-xs uppercase tracking-tight inline-flex items-center gap-1.5">
+          <Sparkles size={12} />
+          AI Assistant
+        </Badge>
+        <h1 className="text-3xl sm:text-4xl font-serif font-normal tracking-tight text-off-black">
+          Ask <span className="text-lake-blue">Anything</span>
+        </h1>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-graphite">
+          <span>
+            Ask about cloud architecture, DevOps projects, Kubernetes workflows, or technical guides.
+          </span>
+          <div className="relative group inline-flex items-center">
             <button
               type="button"
-              className="ml-2"
+              className="inline-flex items-center justify-center rounded-pill p-1 text-smoke hover:text-lake-blue transition-colors"
               aria-label="Model information"
             >
-              <svg
-                className="w-4 h-4 text-gray-400 hover:text-gray-500"
-                aria-hidden="true"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
-                  clipRule="evenodd"
-                ></path>
-              </svg>
-              <span className="sr-only">Show information</span>
+              <Info className="size-4" />
+              <span className="sr-only">Show assistant details</span>
             </button>
             <div
-              id="popover-description"
-              className="absolute z-10 hidden group-hover:block opacity-100 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-md w-72 p-3 space-y-2 text-sm text-gray-600 dark:bg-neutral-900 dark:border-gray-700 dark:text-gray-300"
               role="tooltip"
+              className="pointer-events-none absolute left-0 top-full mt-2 z-20 hidden group-hover:block group-focus-within:block w-72 rounded-2xl border border-ash bg-parchment p-3.5 shadow-md text-xs text-graphite space-y-1.5"
             >
-              <div className="font-semibold text-gray-900 dark:text-white">AI Assistant</div>
-              <p>
-                Powered by an intelligent assistant configured with knowledge of my DevOps projects, architecture guides, and technical experience.
+              <div className="font-medium text-off-black flex items-center gap-1.5">
+                <Bot size={14} className="text-lake-blue" />
+                <span>ProDevOpsGuy AI Assistant</span>
+              </div>
+              <p className="leading-relaxed">
+                Powered by Groq AI with knowledge of ProDevOpsGuy DevOps projects, architecture guides, and tooling.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Area Chat dengan Scroll */}
-      <div className="bg-black/5 dark:bg-white/5 p-4 rounded-md h-auto min-h-80 overflow-y-auto">
-        {messages.map((msg, index) => (
+      {/* Chat Messages Container */}
+      <div className="rounded-3xl border border-ash bg-parchment p-4 sm:p-6 min-h-[360px] max-h-[520px] overflow-y-auto space-y-4">
+        {messages.map((msg) => (
           <motion.div
-            key={index}
-            initial="hidden"
-            animate="visible"
-            variants={messageVariants}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
-            className={`mb-4 flex ${
-              msg.sender === "user" ? "justify-end text-right" : "justify-start text-left"
-            }`}
+            key={msg.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
           >
             {msg.sender === "bot" ? (
-              <div className="flex items-start gap-2.5">
-                <Image
-                  src="/icons/avatar.jpg"
-                  alt="Bot image"
-                  width={20}
-                  height={20}
-                  className="rounded-full"
-                />
-                <div className="flex flex-col gap-1 w-full max-w-[320px]">
-                  <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                    <span className="text-sm font-semibold text-gray-500 dark:text-white">
-                      Wahyu
-                    </span>
-                    <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
-                      {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                    </span>
+              <div className="flex items-start gap-3 max-w-[85%] sm:max-w-lg">
+                <div className="size-8 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 border border-ash shrink-0 flex items-center justify-center">
+                  <Image
+                    src="/avatar-us.png"
+                    alt="ProDevOpsGuy AI"
+                    width={24}
+                    height={24}
+                    className="h-full w-auto object-contain"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="font-medium text-off-black">ProDevOpsGuy AI</span>
+                    <span className="text-smoke">{msg.timestamp}</span>
                   </div>
-                  <div className="flex flex-col bg-primary-500 leading-1.5 p-3 border-gray-200 rounded-e-xl rounded-es-xl">
-                    <p className="text-sm font-normal text-white">
-                      {msg.text}
-                    </p>
+                  <div className="rounded-2xl rounded-tl-sm border border-ash bg-periwinkle-mist/25 px-4 py-3 text-sm text-off-black leading-relaxed whitespace-pre-wrap">
+                    {msg.text}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col gap-1">
-                <div className="bg-black/20 px-4 py-2 dark:bg-white/60 flex flex-col leading-1.5 text-black/80 rounded-s-xl rounded-se-xl">
-                  <p className="text-sm font-normal">{msg.text}</p>
+              <div className="flex flex-col items-end gap-1 max-w-[85%] sm:max-w-lg">
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="text-smoke">{msg.timestamp}</span>
+                  <span className="font-medium text-off-black">You</span>
+                </div>
+                <div className="rounded-2xl rounded-tr-sm bg-lake-blue px-4 py-3 text-sm text-white leading-relaxed whitespace-pre-wrap">
+                  {msg.text}
                 </div>
               </div>
             )}
           </motion.div>
         ))}
+
+        {isLoading && (
+          <div className="flex items-center gap-2 text-xs text-smoke pl-11">
+            <Loader2 className="size-3.5 animate-spin text-lake-blue" />
+            <span>Thinking...</span>
+          </div>
+        )}
         <div ref={messageEndRef} />
       </div>
 
-      <motion.form
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="mt-4 flex flex-col sm:flex-row gap-2"
-        onSubmit={handleSubmit}
-      >
+      {/* Input Form */}
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
         <Input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="flex-1 border-primary-500 border-opacity-0 hover:border-opacity-100 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 w-full text-black dark:text-white"
-          placeholder="Adakah yang ingin ditanyakan?"
+          disabled={isLoading}
+          className="h-12 flex-1 rounded-pill border-ash bg-parchment px-5 text-sm text-off-black placeholder:text-smoke"
+          placeholder="Ask about AWS, Terraform, Kubernetes, CI/CD, or projects..."
+          aria-label="Chat message"
         />
         <Button
           type="submit"
-          disabled={isLoading}
-          className={`bg-primary-500 hover:bg-primary-600 dark:bg-primary-500 dark:hover:bg-primary-600 dark:text-white ${isLoading ? "loading" : ""}`}
+          disabled={isLoading || !input.trim()}
+          className="h-12 rounded-pill px-6 flex items-center gap-2"
         >
-          {isLoading ? "Sending..." : "Send"}
+          {isLoading ? (
+            <>
+              <Loader2 className="size-4 animate-spin" />
+              <span>Sending...</span>
+            </>
+          ) : (
+            <>
+              <Send className="size-4" />
+              <span>Send</span>
+            </>
+          )}
         </Button>
-      </motion.form>
+      </form>
     </div>
   );
 }

@@ -15,7 +15,13 @@ export default function Comments({ slug }: { slug: string }) {
       {loadComments ? (
         <CommentsComponent commentsConfig={siteMetadata.comments} slug={slug} />
       ) : (
-        <button onClick={() => setLoadComments(true)}>Load Comments</button>
+        <button
+          type="button"
+          onClick={() => setLoadComments(true)}
+          className="inline-flex items-center justify-center rounded-pill border border-ash bg-parchment px-5 py-2 text-xs font-medium uppercase tracking-tight text-off-black transition-colors hover:bg-periwinkle-mist/30"
+        >
+          Load Comments
+        </button>
       )}
     </>
   )

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import siteMetadata from '@/data/siteMetadata';
 import SocialIcon from '@/components/social-icons';
 import { motion } from 'framer-motion';
-import { Terminal, Heart, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 type SocialIconKind = 'mail' | 'github' | 'youtube' | 'linkedin' | 'instagram' | 'threads' | 'medium' | 'x' | 'facebook' | 'twitter' | 'mastodon' | 'bluesky';
 
@@ -46,23 +46,23 @@ export default function Footer() {
 
   return (
     <footer className="mt-16 sm:mt-24 border-t border-ash bg-background">
-      <div className="max-w-page mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
+      <div className="py-12 sm:py-16 space-y-12">
         {/* 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
           {/* Column 1: Brand & Bio (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="relative size-9 rounded-xl bg-off-black dark:bg-[#201f1e] p-1.5 flex items-center justify-center shrink-0 border border-ash/80 shadow-xs group-hover:scale-105 transition-transform">
+              <div className="relative size-9 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 flex items-center justify-center shrink-0 border border-ash/80 shadow-sm group-hover:scale-105 transition-transform">
                 <Image
-                  src="/static/images/logo.png"
+                  src="/avatar-us.png"
                   alt="ProDevOpsGuy Logo"
                   width={36}
                   height={36}
                   className="h-full w-auto object-contain"
                 />
               </div>
-              <span className="text-lg font-serif font-bold tracking-tight text-off-black group-hover:text-lake-blue transition-colors">
-                ProDevOpsGuy <span className="text-xs font-mono font-semibold uppercase tracking-wider text-lake-blue">Tech</span>
+              <span className="text-lg font-serif font-normal tracking-tight text-off-black group-hover:text-lake-blue transition-colors">
+                ProDevOpsGuy <span className="text-xs font-mono font-medium uppercase tracking-wider text-lake-blue">Tech</span>
               </span>
             </Link>
 
@@ -161,8 +161,8 @@ export default function Footer() {
           </div>
 
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-1.5 rounded-tag border border-mint/30 bg-mint/20 px-3 py-1 text-[11px] font-medium uppercase tracking-tight text-off-black dark:text-mint">
-            <span className="size-1.5 rounded-full bg-mint animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 rounded-tag border border-mint/40 bg-mint/20 px-3 py-1 text-[11px] font-medium uppercase tracking-tight text-off-black dark:text-mint">
+            <span className="size-1.5 rounded-full bg-emerald-600 dark:bg-mint animate-pulse" />
             <span>Operational</span>
           </div>
 

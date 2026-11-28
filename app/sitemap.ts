@@ -14,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.lastmod || post.date,
     }))
 
-  const routes = ['', 'blog', 'projects', 'tags'].map((route) => ({
-    url: `${siteUrl}/${route}`,
+  const routes = ['', 'blog', 'projects', 'about', 'books', 'contact', 'chat-me'].map((route) => ({
+    url: route ? `${siteUrl}/${route}` : siteUrl,
     lastModified: new Date().toISOString().split('T')[0],
   }))
 

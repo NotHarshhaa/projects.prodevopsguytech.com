@@ -2,9 +2,9 @@ import { ReactNode } from 'react';
 import { CoreContent } from 'pliny/utils/contentlayer';
 import type { Blog, Authors } from 'contentlayer/generated';
 import Link from '@/components/Link';
-import SectionContainer from '@/components/SectionContainer';
 import Image from '@/components/Image';
 import Tag from '@/components/Tag';
+import Comments from '@/components/Comments';
 import siteMetadata from '@/data/siteMetadata';
 import ScrollTopAndComment from '@/components/ScrollTopAndComment';
 import {
@@ -12,15 +12,9 @@ import {
   Clock,
   ChevronLeft,
   ChevronRight,
-  Share2,
-  Bookmark,
   Github,
-  Twitter,
-  Linkedin,
   BookOpen,
   ArrowLeft,
-  Terminal,
-  Sparkles
 } from 'lucide-react';
 import { Badge } from '@/components/components/ui/badge';
 import { Button } from '@/components/components/ui/button';
@@ -41,14 +35,13 @@ interface LayoutProps {
 }
 
 export default function PostLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { path, date, title, tags, summary, readingTime, toc } = content;
-  const basePath = path.split('/')[0];
+  const { slug, date, title, tags, summary, readingTime, toc } = content;
 
   return (
-    <SectionContainer>
+    <>
       <ScrollTopAndComment />
 
-      <article className="mx-auto w-full max-w-5xl xl:max-w-7xl 2xl:max-w-[1440px] py-4 sm:py-6">
+      <article className="mx-auto w-full py-4 sm:py-6">
         {/* Navigation Breadcrumb Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-t border-ash pt-8 text-xs text-smoke">
           <nav className="flex items-center gap-1.5 font-medium">
@@ -75,8 +68,8 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
 
         {/* Article Hero Header */}
         <header className="relative pt-8 pb-8 sm:pb-10 border-b border-ash">
-          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute top-0 right-1/4 w-96 h-96 bg-coral/8 rounded-full blur-3xl" />
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden dark:hidden">
+            <div className="absolute top-0 right-1/4 w-96 h-96 bg-coral/10 rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-blue/10 rounded-full blur-3xl" />
           </div>
 
@@ -120,7 +113,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               {readingTime && (
                 <div className="flex items-center gap-1.5">
                   <span className="text-ash">•</span>
-                  <Clock size={14} className="text-gold" />
+                  <Clock size={14} className="text-amber-600 dark:text-gold" />
                   <span>{readingTime.text}</span>
                 </div>
               )}
@@ -138,8 +131,8 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
         {/* Content Layout Grid (Main Article + Sticky Sidebar) */}
         <div className="pt-8 pb-12 grid grid-cols-1 xl:grid-cols-12 xl:gap-12">
           {/* Main Article Prose */}
-          <div className="xl:col-span-8 2xl:col-span-9">
-            <div className="prose prose-sm dark:prose-invert max-w-none xl:prose-lg prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-p:text-graphite prose-p:text-sm prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-[#141418] prose-pre:border prose-pre:border-[#2d2d38] prose-pre:rounded-2xl prose-img:rounded-2xl">
+          <div className="xl:col-span-8 2xl:col-span-9 min-w-0">
+            <div className="prose prose-sm sm:prose-base dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-headings:text-off-black prose-p:text-graphite prose-li:text-graphite prose-strong:text-off-black prose-a:text-lake-blue prose-a:no-underline prose-a:underline-offset-4 hover:prose-a:underline prose-pre:bg-[#141418] prose-pre:border prose-pre:border-[#2d2d38] prose-pre:rounded-2xl prose-img:rounded-2xl">
               {children}
             </div>
 
@@ -154,6 +147,13 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                     <Tag key={tag} text={tag} />
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Comments */}
+            {siteMetadata.comments && (
+              <div className="mt-8 pt-6 pb-6 text-center text-smoke border-t border-ash" id="comment">
+                <Comments slug={slug} />
               </div>
             )}
 
@@ -195,7 +195,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
 
           {/* Sticky Desktop Sidebar */}
           <aside className="hidden xl:block xl:col-span-4 2xl:col-span-3 space-y-6">
-            <div className="sticky top-20 space-y-6">
+            <div className="sticky top-24 space-y-6">
               {/* Author Card */}
               {authorDetails && authorDetails.length > 0 && (
                 <div className="rounded-3xl border border-ash bg-parchment p-4 space-y-3">
@@ -210,15 +210,15 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         width={42}
                         height={42}
                         alt={authorDetails[0].name}
-                        className="rounded-full ring-2 ring-lake-blue/20"
+                        className="rounded-full ring-2 ring-lake-blue/20 shrink-0"
                       />
                     )}
-                    <div>
-                      <h4 className="text-sm font-medium text-off-black">
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-medium text-off-black truncate">
                         {authorDetails[0].name}
                       </h4>
                       {authorDetails[0].occupation && (
-                        <p className="text-[11px] text-smoke">
+                        <p className="text-[11px] text-smoke truncate">
                           {authorDetails[0].occupation}
                         </p>
                       )}
@@ -250,7 +250,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                     Table of Contents
                   </span>
                   <nav className="space-y-1 max-h-[300px] overflow-y-auto text-xs pr-1">
-                    {toc.map((heading: any) => (
+                    {toc.map((heading: { url: string; value: string; depth: number }) => (
                       <a
                         key={heading.url}
                         href={heading.url}
@@ -276,6 +276,6 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
           </aside>
         </div>
       </article>
-    </SectionContainer>
+    </>
   );
 }

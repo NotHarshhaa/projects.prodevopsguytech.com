@@ -45,14 +45,15 @@ const SocialIcon = ({ kind, href, size = 8 }: SocialIconProps) => {
 
   return (
     <a
-      className="text-sm text-smoke transition hover:text-lake-blue"
+      className="inline-flex items-center justify-center p-2 rounded-xl border border-ash/70 bg-card/60 hover:bg-lake-blue/10 hover:border-lake-blue/40 text-graphite hover:text-lake-blue transition-all shadow-sm"
       target="_blank"
       rel="noopener noreferrer"
       href={href}
     >
       <span className="sr-only">{kind}</span>
       <SocialSvg
-        className={`fill-current text-graphite hover:text-lake-blue dark:text-[#a09a96] dark:hover:text-lake-blue h-${size} w-${size}`}
+        style={{ width: `${size * 4}px`, height: `${size * 4}px` }}
+        className="fill-current text-graphite hover:text-lake-blue dark:text-[#a09a96] dark:hover:text-lake-blue transition-colors"
       />
     </a>
   )

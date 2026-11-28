@@ -9,7 +9,7 @@ const siteMetadata = {
   siteUrl: 'https://projects.prodevopsguytech.com',
   siteRepo: 'https://github.com/NotHarshhaa/DevOps-Projects',
   CVUrl: 'https://t.me/prodevopsguy',
-  siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
+  siteLogo: `${process.env.BASE_PATH || ''}/avatar-us.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/ogimage.png`,
   email: 'prodevopsguytech@gmail.com',
   github: 'https://github.com/NotHarshhaa',

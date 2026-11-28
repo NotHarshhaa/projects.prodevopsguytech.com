@@ -28,13 +28,17 @@ interface Project {
 export default function ProjectAccordion({ project }: { project: Project }) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyClone = (e: React.MouseEvent) => {
+  const handleCopyClone = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!project.code) return;
     const cloneCmd = `git clone ${project.code}.git`;
-    navigator.clipboard.writeText(cloneCmd);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard?.writeText(cloneCmd);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
   };
 
   return (
@@ -98,8 +102,8 @@ export default function ProjectAccordion({ project }: { project: Project }) {
                 >
                   {copied ? (
                     <>
-                      <Check size={12} className="text-mint" />
-                      <span className="text-mint font-medium text-[11px]">Copied!</span>
+                      <Check size={12} className="text-emerald-700 dark:text-mint" />
+                      <span className="text-emerald-700 dark:text-mint font-medium text-[11px]">Copied!</span>
                     </>
                   ) : (
                     <>

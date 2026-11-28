@@ -15,7 +15,7 @@ const Header = () => {
   const pathname = usePathname();
 
   return (
-    <div className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6 py-1 max-w-page mx-auto w-full">
+    <div className="sticky top-2 sm:top-3 z-50 py-2 w-full">
       <motion.header
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -24,13 +24,13 @@ const Header = () => {
           stiffness: 280,
           damping: 24,
         }}
-        className="flex items-center justify-between w-full py-2.5 px-4 sm:px-6 rounded-pill border border-ash bg-parchment/95 backdrop-blur-sm shadow-xs"
+        className="flex items-center justify-between w-full py-2.5 px-4 sm:px-6 rounded-pill border border-ash bg-parchment/95 backdrop-blur-sm shadow-sm"
       >
         {/* Brand Logo & Title */}
         <Link href="/" aria-label={siteMetadata.headerTitle} className="group flex items-center gap-3">
-          <div className="relative size-9 sm:size-10 rounded-xl bg-off-black dark:bg-[#201f1e] p-1.5 flex items-center justify-center shrink-0 border border-ash/80 shadow-xs group-hover:scale-105 transition-transform duration-200">
+          <div className="relative size-9 sm:size-10 rounded-xl bg-off-black dark:bg-[#201f1e] p-1 flex items-center justify-center shrink-0 border border-ash/80 shadow-sm group-hover:scale-105 transition-transform duration-200">
             <Image
-              src="/static/images/logo.png"
+              src="/avatar-us.png"
               alt="ProDevOpsGuy Logo"
               width={40}
               height={40}
@@ -40,10 +40,10 @@ const Header = () => {
           </div>
 
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base sm:text-xl font-serif font-bold tracking-tight text-off-black group-hover:text-lake-blue transition-colors">
+            <span className="text-base sm:text-xl font-serif font-normal tracking-tight text-off-black group-hover:text-lake-blue transition-colors">
               ProDevOpsGuy
             </span>
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-lake-blue hidden xs:inline sm:inline">
+            <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-lake-blue hidden sm:inline">
               Tech
             </span>
           </div>
@@ -102,14 +102,10 @@ const Header = () => {
           )}
 
           {/* Search Button */}
-          <div className="rounded-tag hover:bg-ash/20 transition-colors">
-            <SearchButton />
-          </div>
+          <SearchButton />
 
           {/* Theme Toggle */}
-          <div className="rounded-tag hover:bg-ash/20 transition-colors">
-            <ThemeSwitch />
-          </div>
+          <ThemeSwitch />
 
           {/* Mobile Dropdown Navigation */}
           <div className="sm:hidden">

@@ -4,12 +4,12 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-pill border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 uppercase tracking-tight",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-pill border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 uppercase tracking-tight",
   {
     variants: {
       variant: {
-        default: "bg-lake-blue text-white hover:bg-lake-blue/90 shadow-xs",
-        primary: "bg-lake-blue text-white hover:bg-lake-blue/90 shadow-xs",
+        default: "bg-lake-blue text-white hover:bg-lake-blue/90 shadow-sm",
+        primary: "bg-lake-blue text-white hover:bg-lake-blue/90 shadow-sm",
         secondary: "bg-ash/30 text-off-black hover:bg-ash/50",
         outline:
           "border border-ash bg-transparent text-off-black hover:bg-ash/20",

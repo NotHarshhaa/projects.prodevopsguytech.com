@@ -1,7 +1,7 @@
 // app/providers.js
 'use client'
-import { PostHogProvider } from 'posthog-js/react'
 
+// import { PostHogProvider } from 'posthog-js/react'
 // import posthog from 'posthog-js'
 
 // if (typeof window !== 'undefined') {

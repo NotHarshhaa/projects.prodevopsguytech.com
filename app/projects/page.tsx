@@ -1,6 +1,7 @@
 "use client";
 
 import ProjectTabs from '@/components/ProjectTabs'
+import allProjects from '@/data/project.json'
 import Link from 'next/link'
 import siteMetadata from '@/data/siteMetadata'
 import { motion } from 'framer-motion'
@@ -66,7 +67,7 @@ export default function Projects() {
           className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2"
         >
           {[
-            { label: 'Production Projects', value: '16+', icon: '🚀' },
+            { label: 'Production Projects', value: `${allProjects.length}+`, icon: '🚀' },
             { label: 'Open Source', value: '100%', icon: '⭐' },
             { label: 'Cloud & IaC Tools', value: '15+', icon: '☁️' },
             { label: 'DevOps Guides & Q&A', value: '550+', icon: '📚' },

@@ -7,7 +7,6 @@ import ProjectCardGrid from "./ProjectCardGrid";
 import allProjects from "@/data/project.json";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, LayoutGrid, List, SlidersHorizontal, Sparkles, RotateCcw } from "lucide-react";
-import { Badge } from "@/components/components/ui/badge";
 
 const tabVariants = {
   hidden: { opacity: 0, y: 10 },
@@ -99,7 +98,7 @@ export default function ProjectTabs() {
               >
                 <TabsTrigger
                   value={type}
-                  className="relative rounded-pill border border-ash bg-parchment px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-white data-active:border-lake-blue data-active:bg-lake-blue data-active:text-white min-w-[80px] sm:min-w-[100px]"
+                  className="relative rounded-pill border border-ash bg-parchment px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-sm font-medium uppercase tracking-tight text-graphite backdrop-blur-sm transition-all duration-300 hover:bg-periwinkle-mist/30 data-[state=active]:border-lake-blue data-[state=active]:bg-lake-blue data-[state=active]:text-white min-w-[80px] sm:min-w-[100px]"
                 >
                   {type.charAt(0).toUpperCase() + type.slice(1)}
                 </TabsTrigger>
@@ -124,6 +123,7 @@ export default function ProjectTabs() {
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-smoke hover:text-off-black transition-colors"
                 title="Clear search"
@@ -156,12 +156,12 @@ export default function ProjectTabs() {
                 title="Accordion View"
                 className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1.5 text-xs font-medium transition-all ${
                   viewMode === 'accordion'
-                    ? 'bg-background text-lake-blue shadow-xs'
+                    ? 'bg-background text-lake-blue shadow-sm'
                     : 'text-smoke hover:text-off-black'
                 }`}
               >
                 <List size={14} />
-                <span className="hidden xs:inline sm:inline">Details</span>
+                <span className="hidden sm:inline">Details</span>
               </button>
               <button
                 type="button"
@@ -169,12 +169,12 @@ export default function ProjectTabs() {
                 title="Bento Grid View"
                 className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1.5 text-xs font-medium transition-all ${
                   viewMode === 'grid'
-                    ? 'bg-background text-lake-blue shadow-xs'
+                    ? 'bg-background text-lake-blue shadow-sm'
                     : 'text-smoke hover:text-off-black'
                 }`}
               >
                 <LayoutGrid size={14} />
-                <span className="hidden xs:inline sm:inline">Grid</span>
+                <span className="hidden sm:inline">Grid</span>
               </button>
             </div>
           </div>
@@ -190,6 +190,7 @@ export default function ProjectTabs() {
             const isSelected = selectedTech.toLowerCase() === tech.toLowerCase();
             return (
               <button
+                type="button"
                 key={tech}
                 onClick={() => setSelectedTech(tech)}
                 className={`rounded-pill px-3 py-0.5 text-xs font-medium uppercase tracking-tight transition-all cursor-pointer ${
@@ -213,6 +214,7 @@ export default function ProjectTabs() {
 
           {isFiltered && (
             <button
+              type="button"
               onClick={handleResetFilters}
               className="inline-flex items-center gap-1 text-lake-blue hover:underline font-medium cursor-pointer uppercase tracking-tight"
             >
@@ -242,8 +244,9 @@ export default function ProjectTabs() {
               We couldn't find any projects matching your current search or technology filters.
             </p>
             <button
+              type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-2 rounded-3xl bg-lake-blue text-parchment px-4 py-2 text-xs font-medium uppercase tracking-tight hover:bg-lake-blue/90 transition-all"
+              className="inline-flex items-center gap-2 rounded-pill bg-lake-blue text-white px-4 py-2 text-xs font-medium uppercase tracking-tight hover:bg-lake-blue/90 transition-all"
             >
               <RotateCcw size={13} />
               Clear all filters
